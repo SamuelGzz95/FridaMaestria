@@ -66,6 +66,79 @@
     .custom-scroll::-webkit-scrollbar-thumb:hover {
       background: #94A3B8;
     }
+
+    /* ---------- Calculadora: roles de color (paleta validada para daltonismo y contraste) ---------- */
+    .viz-root {
+      --surface-1: #FFFFFF;
+      --text-primary: #0F2942;
+      --text-secondary: #64748B;
+      --grid: #E2E8F0;
+      --baseline: #CBD5E1;
+      --series-beca: #0D9488;
+      --series-credito: #1D4ED8;
+      --series-propio: #D97706;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Sliders de porcentaje */
+    .calc-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      background: #E2E8F0;
+      outline: none;
+      cursor: pointer;
+    }
+    .calc-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      border: 3px solid currentColor;
+      box-shadow: 0 1px 3px rgba(15, 41, 66, 0.25);
+    }
+    .calc-range::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      border: 3px solid currentColor;
+      box-shadow: 0 1px 3px rgba(15, 41, 66, 0.25);
+    }
+    .calc-range:focus-visible { box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.35); }
+
+    /* Barra segmentada (beca / crédito / tú) */
+    .seg-block {
+      height: 28px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Tooltip de la gráfica */
+    .viz-tooltip {
+      position: absolute;
+      z-index: 20;
+      pointer-events: none;
+      min-width: 190px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px -5px rgba(15, 41, 66, 0.18);
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+    .viz-hit { cursor: crosshair; }
+    .viz-hit:focus { outline: none; } /* el foco se muestra resaltando la banda del año (JS) */
   </style>
 </head>
 <body class="antialiased selection:bg-teal-100 selection:text-navy-900">
@@ -86,18 +159,23 @@
         </a>
 
         <!-- Desktop Navigation -->
-        <nav class="hidden md:flex items-center gap-1">
-          <a href="#instituciones" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition-colors">Instituciones</a>
-          <a href="#comparativa" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition-colors">Comparativa</a>
-          <a href="#escenario" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition-colors">Abril 2027 y Doble Titulación</a>
-          <a href="#checklist" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition-colors flex items-center gap-1.5">
+        <nav class="hidden lg:flex items-center gap-1">
+          <a href="#instituciones" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition-colors">Instituciones</a>
+          <a href="#comparativa" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition-colors">Comparativa</a>
+          <a href="#escenario" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition-colors">Doble Titulación</a>
+          <a href="#calculadora" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition-colors flex items-center gap-1.5">
+            Calculadora
+            <span class="w-1.5 h-1.5 rounded-full bg-tealbrand-600"></span>
+          </a>
+          <a href="#ruta" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition-colors">Ruta Crítica</a>
+          <a href="#checklist" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition-colors flex items-center gap-1.5">
             Checklist
             <span id="nav-progress-pill" class="text-[11px] font-semibold bg-teal-50 text-tealbrand-700 border border-teal-200 px-2 py-0.5 rounded-full">0%</span>
           </a>
         </nav>
 
         <!-- Mobile Menu Button -->
-        <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-tealbrand-600">
+        <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-tealbrand-600">
           <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
@@ -109,10 +187,12 @@
     </div>
 
     <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-lg">
       <a href="#instituciones" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100">Instituciones (FIDERH · Estudia Más · FUNED)</a>
       <a href="#comparativa" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100">Tabla Comparativa</a>
       <a href="#escenario" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100">Escenario Abril 2027 y Doble Titulación</a>
+      <a href="#calculadora" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100">Calculadora: Beca + Crédito + Tú</a>
+      <a href="#ruta" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100">Ruta Crítica (Dic 2026 – Abr 2027)</a>
       <a href="#checklist" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100">Checklist Interactivo de Documentos</a>
     </div>
   </header>
@@ -135,12 +215,21 @@
             Guía Interactiva de Créditos Educativos en México <span class="text-teal-300">(2026–2027)</span>
           </h1>
           <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
-            Compara fechas oficiales, tasas, requisitos, garantías y armado de expediente de <strong>FIDERH</strong>, <strong>Estudia Más</strong> y <strong>FUNED</strong> en un solo lugar, incluyendo estrategia para programas de 18 meses o 28 meses con doble titulación.
+            Compara fechas oficiales, tasas, requisitos, garantías y armado de expediente de <strong>FIDERH</strong>, <strong>Estudia Más</strong> y <strong>FUNED</strong> en un solo lugar, incluyendo estrategia para programas de 18 meses o 28 meses con doble titulación, y <strong>simula cuánto cubre tu beca, cuánto tu crédito y cuánto pagas tú</strong>.
           </p>
+          <div class="flex flex-wrap gap-2 text-[11px] sm:text-xs font-semibold">
+            <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-slate-100">Caso de prueba: inicio abril 2027</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-slate-100">Base: 18 meses (abr 2027 – oct 2028)</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-slate-100">Doble titulación: +10 meses (nov 2028 – ago 2029)</span>
+            <span class="px-2.5 py-1 rounded-lg bg-tealbrand-600/30 border border-teal-300/40 text-teal-100">Total: 28 meses</span>
+          </div>
           <div class="pt-2 flex flex-wrap gap-3">
             <a href="#instituciones" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-tealbrand-600 hover:bg-tealbrand-700 text-white font-semibold text-sm shadow-sm transition-colors">
               Explorar Instituciones
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </a>
+            <a href="#calculadora" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-navy-900 hover:bg-teal-50 font-semibold text-sm shadow-sm transition-colors">
+              Simular mi crédito
             </a>
             <a href="#checklist" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/20 transition-colors">
               Ir al Checklist
@@ -329,7 +418,7 @@
 
       <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="overflow-x-auto custom-scroll">
-          <table class="w-full text-left border-collapse min-w-[680px]">
+          <table class="w-full text-left border-collapse min-w-[780px]">
             <thead>
               <tr class="bg-slate-50 border-b border-slate-200">
                 <th class="py-4 px-5 text-xs font-bold uppercase tracking-wider text-slate-500 w-1/4">Criterio</th>
@@ -350,51 +439,75 @@
             <tbody class="divide-y divide-slate-100 text-sm">
               <tr class="hover:bg-slate-50/70">
                 <td class="py-3.5 px-5 font-semibold text-slate-700">Tipo de institución</td>
-                <td class="py-3.5 px-5 text-slate-600 col-fiderh">Fideicomiso público (Banxico)</td>
+                <td class="py-3.5 px-5 text-slate-600 col-fiderh">Fideicomiso federal público (Banxico)</td>
                 <td class="py-3.5 px-5 text-slate-600 col-estudiamas">Financiera privada</td>
-                <td class="py-3.5 px-5 text-slate-600 col-funed">Fundación privada (Top 200)</td>
+                <td class="py-3.5 px-5 text-slate-600 col-funed">Fundación privada (Top 200 mundial)</td>
               </tr>
               <tr class="hover:bg-slate-50/70">
-                <td class="py-3.5 px-5 font-semibold text-slate-700">Estatus Dic 2026</td>
-                <td class="py-3.5 px-5 col-fiderh"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Abierta</span></td>
-                <td class="py-3.5 px-5 col-estudiamas"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-50 text-sky-700 border border-sky-200">Permanente</span></td>
-                <td class="py-3.5 px-5 col-funed"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">Cerrada (Mar 2027)</span></td>
+                <td class="py-3.5 px-5 font-semibold text-slate-700">Estatus (Dic 2026)</td>
+                <td class="py-3.5 px-5 col-fiderh"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Abierta (1ª Conv. 2027)</span></td>
+                <td class="py-3.5 px-5 col-estudiamas"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-50 text-sky-700 border border-sky-200">Permanente (todo el año)</span></td>
+                <td class="py-3.5 px-5 col-funed"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">Cerrada (próx. est. mar 2027)</span></td>
               </tr>
               <tr class="hover:bg-slate-50/70">
                 <td class="py-3.5 px-5 font-semibold text-slate-700">Modalidad aceptada</td>
                 <td class="py-3.5 px-5 text-slate-600 col-fiderh">Presencial <span class="text-xs text-amber-700 font-medium">(1ª Conv. 2027 excluye 100% en línea)</span></td>
-                <td class="py-3.5 px-5 text-slate-600 col-estudiamas">Presencial y 100% en línea (MX y extranjero)</td>
-                <td class="py-3.5 px-5 text-slate-600 col-funed">Presencial, híbrida o en línea (Top 10 / Top 200)</td>
+                <td class="py-3.5 px-5 text-slate-600 col-estudiamas">Presencial y 100% en línea</td>
+                <td class="py-3.5 px-5 text-slate-600 col-funed">Presencial, híbrida o en línea</td>
               </tr>
               <tr class="hover:bg-slate-50/70">
-                <td class="py-3.5 px-5 font-semibold text-slate-700">Monto / Moneda</td>
-                <td class="py-3.5 px-5 text-slate-600 col-fiderh">Hasta $600k MXN (MX) / $800k MXN (ext.)</td>
-                <td class="py-3.5 px-5 text-slate-600 col-estudiamas">Desde $7.5k hasta ~$1M MXN (100% coleg.)</td>
-                <td class="py-3.5 px-5 text-slate-600 col-funed">Crédito en dólares (USD) según categoría</td>
+                <td class="py-3.5 px-5 font-semibold text-slate-700">Cobertura geográfica</td>
+                <td class="py-3.5 px-5 text-slate-600 col-fiderh">México y extranjero</td>
+                <td class="py-3.5 px-5 text-slate-600 col-estudiamas">México y extranjero</td>
+                <td class="py-3.5 px-5 text-slate-600 col-funed">Extranjero / Top 200 mundial (QS / FT)</td>
               </tr>
               <tr class="hover:bg-slate-50/70">
-                <td class="py-3.5 px-5 font-semibold text-slate-700">Tasa anual ref.</td>
-                <td class="py-3.5 px-5 font-semibold text-tealbrand-700 col-fiderh">0% estudios · 75% CPP (~5.5%)</td>
-                <td class="py-3.5 px-5 text-slate-600 col-estudiamas">8% – 18% variable (desde 6% con convenio)</td>
-                <td class="py-3.5 px-5 text-slate-600 col-funed">6.5% fija en USD (reduc. con convenios)</td>
+                <td class="py-3.5 px-5 font-semibold text-slate-700">Conceptos financiados</td>
+                <td class="py-3.5 px-5 text-slate-600 col-fiderh">Colegiatura, manutención y/o seguro médico <span class="text-xs text-slate-500">(depósito al alumno)</span></td>
+                <td class="py-3.5 px-5 text-slate-600 col-estudiamas">Inscripción, colegiaturas y titulación <span class="text-xs text-slate-500">(pago directo a la universidad)</span></td>
+                <td class="py-3.5 px-5 text-slate-600 col-funed">Colegiatura y/o manutención <span class="text-xs text-slate-500">(en USD)</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-3.5 px-5 font-semibold text-slate-700">Límite de crédito (Maestría)</td>
+                <td class="py-3.5 px-5 text-slate-600 col-fiderh">Hasta <strong class="text-navy-900">$600,000 MXN</strong> (MX) / <strong class="text-navy-900">$800,000 MXN</strong> (ext.)</td>
+                <td class="py-3.5 px-5 text-slate-600 col-estudiamas">Desde <strong class="text-navy-900">$7,500 MXN</strong> hasta 100% de colegiaturas (~$1,000,000 MXN según perfil)</td>
+                <td class="py-3.5 px-5 text-slate-600 col-funed">Cat. 1 (Top 10): <strong class="text-navy-900">$13k – $60k USD</strong><br />Cat. 2 (Top 200): <strong class="text-navy-900">$5k – $30k USD</strong></td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-3.5 px-5 font-semibold text-slate-700">Moneda</td>
+                <td class="py-3.5 px-5 text-slate-600 col-fiderh">Pesos mexicanos (MXN)</td>
+                <td class="py-3.5 px-5 text-slate-600 col-estudiamas">Pesos mexicanos (MXN)</td>
+                <td class="py-3.5 px-5 text-amber-700 font-semibold col-funed">Dólares estadounidenses (USD)</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-3.5 px-5 font-semibold text-slate-700">Tasa de interés anual</td>
+                <td class="py-3.5 px-5 font-semibold text-tealbrand-700 col-fiderh">0% en estudios · 75% del CPP (~5.5% ref.) en pagos</td>
+                <td class="py-3.5 px-5 text-slate-600 col-estudiamas">8% – 18% variable <span class="text-xs text-slate-500">(desde 6%–9% con convenio)</span></td>
+                <td class="py-3.5 px-5 text-slate-600 col-funed">6.5% fija en USD <span class="text-xs text-slate-500">(puede compensarse a ~0% con beca por convenio)</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-3.5 px-5 font-semibold text-slate-700">Comisiones / Cuotas</td>
+                <td class="py-3.5 px-5 font-semibold text-emerald-700 col-fiderh">$0 (sin comisión por apertura ni prepago)</td>
+                <td class="py-3.5 px-5 text-slate-600 col-estudiamas">Comisión por apertura y/o disposición (según plan)</td>
+                <td class="py-3.5 px-5 text-slate-600 col-funed">Cuota de recuperación: $7,000 MXN</td>
               </tr>
               <tr class="hover:bg-slate-50/70">
                 <td class="py-3.5 px-5 font-semibold text-slate-700">Periodo de gracia</td>
-                <td class="py-3.5 px-5 font-semibold text-emerald-700 col-fiderh">12 meses</td>
-                <td class="py-3.5 px-5 text-rose-700 font-medium col-estudiamas">Sin gracia (pagas al firmar)</td>
-                <td class="py-3.5 px-5 font-semibold text-emerald-700 col-funed">6 meses</td>
+                <td class="py-3.5 px-5 font-semibold text-emerald-700 col-fiderh">12 meses al concluir el financiamiento</td>
+                <td class="py-3.5 px-5 text-rose-700 font-medium col-estudiamas">Sin gracia (pagas el mismo mes de firma)</td>
+                <td class="py-3.5 px-5 font-semibold text-emerald-700 col-funed">6 meses al concluir estudios</td>
               </tr>
               <tr class="hover:bg-slate-50/70">
-                <td class="py-3.5 px-5 font-semibold text-slate-700">Plazo máximo</td>
-                <td class="py-3.5 px-5 text-slate-600 col-fiderh">10 años (40 trimestres)</td>
-                <td class="py-3.5 px-5 text-slate-600 col-estudiamas">Hasta 2x estudios (5–12 años conv.)</td>
+                <td class="py-3.5 px-5 font-semibold text-slate-700">Plazo máximo de pago</td>
+                <td class="py-3.5 px-5 text-slate-600 col-fiderh">10 años (40 pagos trimestrales)</td>
+                <td class="py-3.5 px-5 text-slate-600 col-estudiamas">Hasta 2x la duración de estudios (5–12 años con convenio)</td>
                 <td class="py-3.5 px-5 text-slate-600 col-funed">5 años (Cat. 2) / 8.5 años (Cat. 1)</td>
               </tr>
               <tr class="hover:bg-slate-50/70">
                 <td class="py-3.5 px-5 font-semibold text-slate-700">Garantía inmobiliaria</td>
-                <td class="py-3.5 px-5 text-amber-700 font-semibold col-fiderh">Obligatoria (libre gravamen)</td>
-                <td class="py-3.5 px-5 text-emerald-700 font-semibold col-estudiamas">No requerida</td>
-                <td class="py-3.5 px-5 text-amber-700 font-semibold col-funed">Obligatoria (libre gravamen)</td>
+                <td class="py-3.5 px-5 text-amber-700 font-semibold col-fiderh">Obligatoria (libre de gravamen en MX)</td>
+                <td class="py-3.5 px-5 text-emerald-700 font-semibold col-estudiamas">No requerida (no aceptan inmuebles)</td>
+                <td class="py-3.5 px-5 text-amber-700 font-semibold col-funed">Obligatoria (libre de gravamen en MX)</td>
               </tr>
               <tr class="hover:bg-slate-50/70">
                 <td class="py-3.5 px-5 font-semibold text-slate-700">Promedio mínimo</td>
@@ -423,23 +536,304 @@
         </div>
 
         <!-- Scenario Toggle -->
-        <div class="inline-flex bg-slate-200/80 p-1 rounded-2xl self-start md:self-auto" role="group">
+        <fieldset class="inline-flex bg-slate-200/80 p-1 rounded-2xl self-start md:self-auto min-w-0"><legend class="sr-only">Duración del escenario</legend>
           <button type="button" id="btn-scenario-18" class="scenario-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-navy-900 shadow-sm transition-all">
             Maestría Base (18 meses)
           </button>
           <button type="button" id="btn-scenario-28" class="scenario-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 transition-all">
             Con Doble Titulación (28 meses)
           </button>
-        </div>
+        </fieldset>
       </div>
 
       <!-- Dynamic Scenario Content -->
       <div id="scenario-container" class="space-y-6 fade-in">
         <!-- Populated via JS -->
       </div>
+
+      <!-- Matriz de Decisión Interactiva (Estrategia Híbrida Óptima) -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-tealbrand-700">Herramienta Interactiva</span>
+          <h3 class="font-display text-lg sm:text-xl font-extrabold text-navy-900 mt-0.5">Matriz de Decisión: ¿qué combinación te conviene?</h3>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">Responde y obtén la Estrategia Híbrida Óptima de la guía para tu perfil (meses 1–18 y meses 19–28).</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+          <div class="lg:col-span-2 space-y-3 text-sm" id="dm-questions">
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <p class="font-semibold text-navy-900 text-xs sm:text-sm">1. Modalidad de tu maestría</p>
+              <fieldset class="flex w-full bg-slate-200/80 p-1 rounded-xl min-w-0"><legend class="sr-only">Modalidad</legend>
+                <button type="button" data-dm-q="modalidad" data-dm-v="presencial" class="dm-btn flex-1 px-3 py-1.5 rounded-lg text-xs font-bold transition-all">Presencial</button>
+                <button type="button" data-dm-q="modalidad" data-dm-v="linea" class="dm-btn flex-1 px-3 py-1.5 rounded-lg text-xs font-bold transition-all">100% en línea</button>
+              </fieldset>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <p class="font-semibold text-navy-900 text-xs sm:text-sm">2. ¿Cuentas con inmueble libre de gravamen en México (tuyo o de tu aval)?</p>
+              <fieldset class="flex w-full bg-slate-200/80 p-1 rounded-xl min-w-0"><legend class="sr-only">Inmueble</legend>
+                <button type="button" data-dm-q="inmueble" data-dm-v="si" class="dm-btn flex-1 px-3 py-1.5 rounded-lg text-xs font-bold transition-all">Sí</button>
+                <button type="button" data-dm-q="inmueble" data-dm-v="no" class="dm-btn flex-1 px-3 py-1.5 rounded-lg text-xs font-bold transition-all">No</button>
+              </fieldset>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <p class="font-semibold text-navy-900 text-xs sm:text-sm">3. ¿Tu promedio es de 7.8 o más?</p>
+              <fieldset class="flex w-full bg-slate-200/80 p-1 rounded-xl min-w-0"><legend class="sr-only">Promedio</legend>
+                <button type="button" data-dm-q="promedio" data-dm-v="si" class="dm-btn flex-1 px-3 py-1.5 rounded-lg text-xs font-bold transition-all">Sí (≥ 7.8)</button>
+                <button type="button" data-dm-q="promedio" data-dm-v="no" class="dm-btn flex-1 px-3 py-1.5 rounded-lg text-xs font-bold transition-all">No</button>
+              </fieldset>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <p class="font-semibold text-navy-900 text-xs sm:text-sm">4. ¿Harás doble titulación (+10 meses)?</p>
+              <fieldset class="flex w-full bg-slate-200/80 p-1 rounded-xl min-w-0"><legend class="sr-only">Doble titulación</legend>
+                <button type="button" data-dm-q="doble" data-dm-v="si" class="dm-btn flex-1 px-3 py-1.5 rounded-lg text-xs font-bold transition-all">Sí (28 meses)</button>
+                <button type="button" data-dm-q="doble" data-dm-v="no" class="dm-btn flex-1 px-3 py-1.5 rounded-lg text-xs font-bold transition-all">No (18 meses)</button>
+              </fieldset>
+            </div>
+            <div id="dm-q5" class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 transition-opacity">
+              <p class="font-semibold text-navy-900 text-xs sm:text-sm">5. ¿La universidad socia de la doble titulación es Top 200 mundial en el extranjero?</p>
+              <fieldset class="flex w-full bg-slate-200/80 p-1 rounded-xl min-w-0"><legend class="sr-only">Universidad Top 200</legend>
+                <button type="button" data-dm-q="top200" data-dm-v="si" class="dm-btn flex-1 px-3 py-1.5 rounded-lg text-xs font-bold transition-all">Sí</button>
+                <button type="button" data-dm-q="top200" data-dm-v="no" class="dm-btn flex-1 px-3 py-1.5 rounded-lg text-xs font-bold transition-all">No / No sé</button>
+              </fieldset>
+            </div>
+          </div>
+          <div class="lg:col-span-3 space-y-4" id="dm-result" aria-live="polite">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- ==================== 5. CHECKLIST INTERACTIVO ==================== -->
+    <!-- ==================== 5. CALCULADORA: BECA + CRÉDITO + TÚ ==================== -->
+    <section id="calculadora" class="scroll-mt-24 space-y-6 viz-root">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-tealbrand-600">Simulador de Financiamiento</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1">Calculadora: Beca + Crédito + Lo que pagas tú</h2>
+          <p class="text-sm text-slate-500 mt-1 max-w-3xl">Ingresa el costo total, reparte los porcentajes y simula cuánto y cuándo pagarías con cada institución. Tus valores se guardan en este navegador.</p>
+        </div>
+        <button type="button" id="calc-reset" class="self-start md:self-auto px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 bg-white border border-slate-200 hover:bg-slate-50 transition-colors">Restablecer valores</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- ===== Entradas ===== -->
+        <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto custom-scroll">
+          <!-- 1. Monto total -->
+          <div class="space-y-2">
+            <label for="calc-total" class="text-xs font-bold uppercase tracking-wider text-slate-500">1. Costo total del programa</label>
+            <div class="relative">
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold">$</span>
+              <input id="calc-total" type="text" inputmode="numeric" autocomplete="off" class="w-full pl-8 pr-16 py-3 rounded-xl border border-slate-300 bg-white text-lg font-bold text-navy-900 tabular focus:outline-none focus:ring-2 focus:ring-tealbrand-600 focus:border-tealbrand-600" />
+              <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">MXN</span>
+            </div>
+            <p class="text-xs text-slate-500">Colegiatura, inscripción, titulación y, si aplica, manutención.</p>
+          </div>
+
+          <!-- 2. Programa -->
+          <div class="space-y-3">
+            <span class="block text-xs font-bold uppercase tracking-wider text-slate-500">2. Tu programa</span>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="space-y-1.5">
+                <label for="calc-months" class="block text-xs font-semibold text-slate-600">Duración (meses)</label>
+                <input id="calc-months" type="number" min="1" max="120" step="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-navy-900 tabular focus:outline-none focus:ring-2 focus:ring-tealbrand-600 focus:border-tealbrand-600" />
+                <div class="flex gap-1.5">
+                  <button type="button" data-calc-months="18" title="Maestría base (18 meses)" aria-label="Maestría base, 18 meses" class="calc-months-chip flex-1 px-2 py-1 rounded-lg text-[11px] font-bold border whitespace-nowrap transition-colors">18 m<span class="hidden sm:inline"> · base</span></button>
+                  <button type="button" data-calc-months="28" title="Con doble titulación (28 meses)" aria-label="Con doble titulación, 28 meses" class="calc-months-chip flex-1 px-2 py-1 rounded-lg text-[11px] font-bold border whitespace-nowrap transition-colors">28 m<span class="hidden sm:inline"> · doble</span></button>
+                </div>
+              </div>
+              <div class="space-y-1.5">
+                <label for="calc-start" class="block text-xs font-semibold text-slate-600">Inicio de clases</label>
+                <input id="calc-start" type="month" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-tealbrand-600 focus:border-tealbrand-600" />
+                <p id="calc-end-label" class="text-[11px] text-slate-500 tabular"></p>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <fieldset class="space-y-1.5 min-w-0">
+                <legend class="block text-xs font-semibold text-slate-600 mb-1.5">Sede</legend>
+                <div class="flex bg-slate-100 p-1 rounded-xl">
+                  <button type="button" data-calc-sede="mx" class="calc-seg flex-1 px-2 py-1.5 rounded-lg text-xs font-bold transition-all">México</button>
+                  <button type="button" data-calc-sede="ext" class="calc-seg flex-1 px-2 py-1.5 rounded-lg text-xs font-bold transition-all">Extranjero</button>
+                </div>
+              </fieldset>
+              <fieldset class="space-y-1.5 min-w-0">
+                <legend class="block text-xs font-semibold text-slate-600 mb-1.5">Modalidad</legend>
+                <div class="flex bg-slate-100 p-1 rounded-xl">
+                  <button type="button" data-calc-modalidad="presencial" class="calc-seg flex-1 px-2 py-1.5 rounded-lg text-xs font-bold transition-all">Presencial</button>
+                  <button type="button" data-calc-modalidad="linea" class="calc-seg flex-1 px-2 py-1.5 rounded-lg text-xs font-bold transition-all">En línea</button>
+                </div>
+              </fieldset>
+            </div>
+          </div>
+
+          <!-- 3. Distribución -->
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">3. ¿Cómo lo cubres?</span>
+              <button type="button" id="calc-fill-credit" class="text-xs font-semibold text-tealbrand-700 hover:underline">Crédito cubre el resto</button>
+            </div>
+
+            <!-- Beca -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-3">
+                <label for="calc-beca-num" class="flex items-center gap-2 text-sm font-semibold text-navy-900">
+                  <span class="w-2.5 h-2.5 rounded-sm" style="background: var(--series-beca)"></span>Beca
+                </label>
+                <div class="flex items-center gap-2">
+                  <span id="calc-beca-amt" class="text-xs font-semibold text-slate-500 tabular"></span>
+                  <div class="relative w-24">
+                    <input id="calc-beca-num" type="number" min="0" max="100" step="0.1" class="w-full pl-2.5 pr-7 py-1.5 rounded-lg border border-slate-300 text-sm font-bold text-navy-900 text-right tabular focus:outline-none focus:ring-2 focus:ring-tealbrand-600 focus:border-tealbrand-600" />
+                    <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">%</span>
+                  </div>
+                </div>
+              </div>
+              <input id="calc-beca-range" type="range" min="0" max="100" step="0.1" class="calc-range" style="color: var(--series-beca)" aria-label="Porcentaje de beca" />
+            </div>
+
+            <!-- Crédito -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-3">
+                <label for="calc-credito-num" class="flex items-center gap-2 text-sm font-semibold text-navy-900">
+                  <span class="w-2.5 h-2.5 rounded-sm" style="background: var(--series-credito)"></span>Crédito educativo
+                </label>
+                <div class="flex items-center gap-2">
+                  <span id="calc-credito-amt" class="text-xs font-semibold text-slate-500 tabular"></span>
+                  <div class="relative w-24">
+                    <input id="calc-credito-num" type="number" min="0" max="100" step="0.1" class="w-full pl-2.5 pr-7 py-1.5 rounded-lg border border-slate-300 text-sm font-bold text-navy-900 text-right tabular focus:outline-none focus:ring-2 focus:ring-tealbrand-600 focus:border-tealbrand-600" />
+                    <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">%</span>
+                  </div>
+                </div>
+              </div>
+              <input id="calc-credito-range" type="range" min="0" max="100" step="0.1" class="calc-range" style="color: var(--series-credito)" aria-label="Porcentaje financiado con crédito" />
+            </div>
+
+            <!-- Tú pagas (se calcula solo) -->
+            <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200">
+              <div>
+                <span class="flex items-center gap-2 text-sm font-semibold text-navy-900">
+                  <span class="w-2.5 h-2.5 rounded-sm" style="background: var(--series-propio)"></span>Tú pagas (recursos propios)
+                </span>
+                <span class="block text-[11px] text-slate-500 mt-0.5">Se calcula solo: 100% − beca − crédito</span>
+              </div>
+              <div class="text-right">
+                <span id="calc-propio-pct" class="block text-base font-extrabold text-navy-900 tabular"></span>
+                <span id="calc-propio-amt" class="block text-xs font-semibold text-slate-600 tabular"></span>
+              </div>
+            </div>
+            <p id="calc-adjust-note" class="hidden text-xs font-medium text-sky-800 bg-sky-50 border border-sky-200 rounded-xl px-3 py-2" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <!-- ===== Resultados ===== -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Reparto del costo -->
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-navy-900 text-base sm:text-lg">Así se reparte tu costo total</h3>
+              <p id="calc-total-label" class="text-xs text-slate-500 mt-0.5 tabular"></p>
+            </div>
+            <ul id="calc-segbar" class="flex w-full gap-[2px]" aria-label="Reparto del costo total"></ul>
+            <div id="calc-seg-legend" class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm" style="background: var(--series-beca)"></span>Beca</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm" style="background: var(--series-credito)"></span>Crédito</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm" style="background: var(--series-propio)"></span>Tú pagas</span>
+            </div>
+            <div id="calc-split-tiles" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+          </div>
+
+          <!-- Simulación del crédito -->
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="bg-slate-50 border-b border-slate-200 px-5 sm:px-7 pt-5 pb-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-display font-bold text-navy-900 text-base sm:text-lg">Simula tu crédito con…</h3>
+                <span id="calc-credit-chip" class="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-xs font-bold text-navy-900 tabular"></span>
+              </div>
+              <div class="flex flex-wrap gap-2" id="calc-inst-tabs" role="tablist" aria-label="Institución para simular">
+                <button type="button" role="tab" data-calc-inst="fiderh" class="calc-inst-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-colors">FIDERH</button>
+                <button type="button" role="tab" data-calc-inst="estudiamas" class="calc-inst-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-colors">Estudia Más</button>
+                <button type="button" role="tab" data-calc-inst="funed" class="calc-inst-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-colors">FUNED</button>
+              </div>
+            </div>
+            <div class="p-5 sm:p-7 space-y-6" role="tabpanel">
+              <!-- Supuestos editables por institución -->
+              <div id="calc-assumptions" class="p-4 rounded-2xl bg-slate-50 border border-slate-200"></div>
+              <!-- KPIs -->
+              <div id="calc-kpis" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+              <!-- Línea de tiempo de pagos -->
+              <div>
+                <h4 class="font-display font-bold text-navy-900 text-sm mb-3">¿Cuándo pagas?</h4>
+                <ol id="calc-timeline" class="space-y-0"></ol>
+              </div>
+              <!-- Alertas y requisitos para este monto -->
+              <div id="calc-alerts" class="space-y-2.5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gráfica anual de pagos -->
+      <figure class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <figcaption>
+            <h3 class="font-display font-bold text-navy-900 text-base sm:text-lg">¿Cuánto pagas cada año?</h3>
+            <p id="calc-chart-sub" class="text-xs text-slate-500 mt-0.5"></p>
+          </figcaption>
+          <div class="flex flex-wrap items-center gap-4">
+            <div class="flex items-center gap-4 text-xs text-slate-600">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm" style="background: var(--series-propio)"></span>Recursos propios</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm" style="background: var(--series-credito)"></span>Pagos del crédito</span>
+            </div>
+            <button type="button" id="calc-table-toggle" aria-pressed="false" aria-controls="calc-chart-table" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">Ver como tabla</button>
+          </div>
+        </div>
+        <div id="calc-chart" class="relative w-full"></div>
+        <div id="calc-chart-table" class="hidden overflow-x-auto custom-scroll"></div>
+      </figure>
+
+      <!-- Comparativo de las 3 instituciones con el mismo monto -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-5 sm:px-7 pt-5 pb-3">
+          <h3 class="font-display font-bold text-navy-900 text-base sm:text-lg">Las 3 opciones con tu mismo monto de crédito</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Haz clic en el nombre de una institución para ver su detalle arriba.</p>
+        </div>
+        <div class="overflow-x-auto custom-scroll">
+          <table id="calc-compare" class="w-full text-left border-collapse min-w-[680px] text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-y border-slate-200">
+                <th scope="col" class="py-3 px-4 text-xs font-bold uppercase tracking-wider text-slate-500 w-1/4">Concepto</th>
+                <th scope="col" class="py-3 px-4 text-sm font-extrabold text-navy-900">FIDERH</th>
+                <th scope="col" class="py-3 px-4 text-sm font-extrabold text-navy-900">Estudia Más</th>
+                <th scope="col" class="py-3 px-4 text-sm font-extrabold text-navy-900">FUNED</th>
+              </tr>
+            </thead>
+          </table>
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-500 leading-relaxed">
+        <strong class="text-slate-600">Nota:</strong> Simulación de referencia con los supuestos indicados (tasas editables, montos nominales sin inflación y disposición uniforme del crédito durante los estudios). Los montos, tasas, comisiones y calendarios reales dependen de la evaluación de cada institución y de las bases vigentes: confirma siempre con una cotización oficial.
+      </p>
+    </section>
+
+    <!-- ==================== 6. RUTA CRÍTICA DE ACCIÓN ==================== -->
+    <section id="ruta" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-tealbrand-600">Plan de Acción</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1">Ruta Crítica: Diciembre 2026 – Abril 2027</h2>
+          <p class="text-sm text-slate-500 mt-1">Marca cada paso al completarlo. El estado de cada fecha se calcula con el día de hoy y tu avance se guarda en este navegador.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+          <span id="ruta-today" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-600"></span>
+          <span id="ruta-count" class="px-3 py-1.5 rounded-xl bg-teal-50 border border-teal-200 text-tealbrand-700"></span>
+        </div>
+      </div>
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7">
+        <ol id="ruta-list" class="space-y-0">
+          <!-- Populated via JS -->
+        </ol>
+      </div>
+    </section>
+
+    <!-- ==================== 7. CHECKLIST INTERACTIVO ==================== -->
     <section id="checklist" class="scroll-mt-24 space-y-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
@@ -502,7 +896,7 @@
         <div>
           <h3 class="font-display font-bold text-white text-lg">Guía Interactiva de Créditos Educativos en México (2026–2027)</h3>
           <p class="text-xs text-slate-400 mt-1 max-w-xl">
-            Información recopilada y estructurada a diciembre de 2026 para planeación de posgrado. Valida siempre las bases PDF vigentes y actualizaciones de convocatoria en cada portal oficial antes de enviar documentos.
+            Información recopilada y estructurada con fecha de corte diciembre de 2026 para planeación de posgrado (FIDERH, Estudia Más y FUNED vía EDUK PRO). Valida siempre las bases PDF vigentes y actualizaciones de convocatoria en cada portal oficial antes de enviar documentos. La calculadora es una simulación de referencia, no una cotización.
           </p>
         </div>
         <div class="flex flex-wrap gap-3">
@@ -512,7 +906,7 @@
         </div>
       </div>
       <div class="pt-6 border-t border-white/10 text-xs text-slate-400 flex flex-col sm:flex-row justify-between gap-2">
-        <span>Actualización: Diciembre 2026</span>
+        <span>Actualización: Diciembre 2026 · Caso de prueba: maestría abr 2027 (18 meses + 10 de doble titulación)</span>
         <span>Diseño responsivo para consulta en web y móvil</span>
       </div>
     </div>
@@ -567,15 +961,15 @@
                     <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-3 text-sm">
                       <div class="flex justify-between gap-2 pb-2 border-b border-slate-200/70">
                         <span class="text-slate-600">Inicio de registro en línea</span>
-                        <span class="font-bold text-navy-900 text-right">1 de octubre de 2026</span>
+                        <span class="font-bold text-navy-900 text-right">1 de octubre de 2026 <span class="block text-[11px] font-semibold text-emerald-700">Activo actualmente</span></span>
                       </div>
                       <div class="flex justify-between gap-2 pb-2 border-b border-slate-200/70">
-                        <span class="text-slate-600">Recepción de expedientes</span>
-                        <span class="font-bold text-navy-900 text-right">18 ene – 2 feb 2027</span>
+                        <span class="text-slate-600">Recepción de expedientes físicos</span>
+                        <span class="font-bold text-navy-900 text-right">18 ene – 2 feb 2027 <span class="block text-[11px] font-semibold text-slate-500">Por inicial de apellido paterno</span></span>
                       </div>
                       <div class="flex justify-between gap-2">
                         <span class="text-slate-600">Publicación de resultados</span>
-                        <span class="font-bold text-tealbrand-700 text-right">19 de marzo de 2027</span>
+                        <span class="font-bold text-tealbrand-700 text-right">19 de marzo de 2027 <span class="block text-[11px] font-semibold text-slate-500">En el portal, con usuario y contraseña</span></span>
                       </div>
                     </div>
 
@@ -633,24 +1027,29 @@
               </div>
             `,
             financieras: () => `
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                  <span class="text-xs font-bold uppercase text-tealbrand-700">Topes Maestría (hasta 24 meses)</span>
-                  <p class="text-navy-900 font-bold text-lg">$600,000 MXN (México) · $800,000 MXN (Extranjero)</p>
-                  <p class="text-xs text-slate-600">Máximo $300,000 MXN/año en México y $400,000 MXN/año en el extranjero.</p>
+              <div class="space-y-4 text-sm">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                    <span class="text-xs font-bold uppercase text-tealbrand-700">Topes Maestría (hasta 24 meses)</span>
+                    <p class="text-navy-900 font-bold text-lg">$600,000 MXN (México) · $800,000 MXN (Extranjero)</p>
+                    <p class="text-xs text-slate-600">Hasta $300,000 MXN por año en México y $400,000 MXN por año en el extranjero. <strong>No financia programas menores a 9 meses.</strong></p>
+                  </div>
+                  <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                    <span class="text-xs font-bold uppercase text-tealbrand-700">Tasa de Interés y Comisiones</span>
+                    <p class="text-navy-900 font-bold text-lg">0% durante estudios · 75% del CPP</p>
+                    <p class="text-xs text-slate-600">Referencia ~5.5% anual en etapa de pagos (CPP: Costo Porcentual Promedio de Banxico). <strong>$0</strong> de comisión por apertura y sin penalización por pagos anticipados a capital.</p>
+                  </div>
+                  <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                    <span class="text-xs font-bold uppercase text-tealbrand-700">Etapa de Estudios</span>
+                    <p class="text-slate-700"><strong>0% de interés y cero pagos.</strong> Financia colegiatura, manutención y/o seguro médico. Los depósitos llegan directo a tu cuenta (trimestral, semestral o anual) contra envío de constancias/calificaciones.</p>
+                  </div>
+                  <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                    <span class="text-xs font-bold uppercase text-tealbrand-700">Gracia y Plazo de Pago</span>
+                    <p class="text-slate-700"><strong>12 meses de gracia</strong> sin pagos al concluir el financiamiento; en los primeros 9 meses se calcula un interés único (75% del CPP promedio) que se difiere a la etapa de pagos. Después, <strong>10 años</strong>: 40 pagos trimestrales en MXN.</p>
+                  </div>
                 </div>
-                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                  <span class="text-xs font-bold uppercase text-tealbrand-700">Tasa de Interés y Comisiones</span>
-                  <p class="text-navy-900 font-bold text-lg">0% durante estudios · 75% del CPP</p>
-                  <p class="text-xs text-slate-600">Referencia ~5.5% anual en etapa de pagos. Sin comisión por apertura ni penalización por prepago.</p>
-                </div>
-                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                  <span class="text-xs font-bold uppercase text-tealbrand-700">Conceptos Financiados</span>
-                  <p class="text-slate-700">Colegiatura, manutención y/o seguro médico. Depósito directo al alumno (trimestral, semestral o anual).</p>
-                </div>
-                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                  <span class="text-xs font-bold uppercase text-tealbrand-700">Gracia y Plazo de Pago</span>
-                  <p class="text-slate-700"><strong>12 meses de gracia</strong> (en los primeros 9 meses se calcula un interés único diferido). Pago en <strong>10 años</strong> (40 pagos trimestrales en MXN).</p>
+                <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-900">
+                  <strong>Beneficio por pago puntual:</strong> pagar a tiempo puede otorgar reducción o cancelación de intereses.
                 </div>
               </div>
             `,
@@ -683,6 +1082,7 @@
                       <li>El <strong>cónyuge del solicitante NO puede ser aval</strong>. Si el aval está casado por bienes mancomunados, ambos firman (hasta 4 avales).</li>
                       <li><strong>Garantía inmobiliaria obligatoria:</strong> Casa o terreno en México <strong>libre de gravamen</strong> inscrito en el Registro Público de la Propiedad.</li>
                       <li>Valor del inmueble ≥ monto solicitado (anexar avalúo comercial si el valor catastral del predial es menor).</li>
+                      <li><strong>Regla de capacidad:</strong> si un mismo aval respalda varios créditos, el <strong>15% de su ingreso mensual × 120</strong> debe cubrir la suma de los créditos (ej. ingreso de $40,000 → hasta $720,000).</li>
                     </ul>
                   </div>
                 </div>
@@ -750,9 +1150,14 @@
                   <p class="text-xs text-slate-600">Paga inscripciones, colegiaturas, titulación y hasta 2 parcialidades de adeudo directo a la universidad (hospedaje solo si se paga a la universidad). No entrega efectivo para manutención.</p>
                 </div>
                 <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                  <span class="text-xs font-bold uppercase text-tealbrand-700">Montos y Tasa</span>
-                  <p class="text-navy-900 font-bold text-base">8% – 18% anual variable (desde 6%–9% conv.)</p>
-                  <p class="text-xs text-slate-600">Desde $7,500 MXN hasta el 100% de colegiaturas (~$1,000,000 MXN según perfil/convenio). Puede incluir comisión por apertura y/o disposición.</p>
+                  <span class="text-xs font-bold uppercase text-tealbrand-700">Montos</span>
+                  <p class="text-navy-900 font-bold text-base">Desde $7,500 MXN hasta el 100% de colegiaturas</p>
+                  <p class="text-xs text-slate-600">Referencia hasta ~$1,000,000 MXN según capacidad de pago y convenio universitario.</p>
+                </div>
+                <div class="md:col-span-2 p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                  <span class="text-xs font-bold uppercase text-tealbrand-700">Tasa y Comisiones</span>
+                  <p class="text-navy-900 font-bold text-base">8% – 18% anual variable (puede iniciar desde 6%–9% con convenio o beca)</p>
+                  <p class="text-xs text-slate-600">Suele aplicar <strong>comisión por apertura</strong> (pago único) y, según el plan, <strong>comisión por disposición</strong>.</p>
                 </div>
                 <div class="md:col-span-2 p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                   <span class="text-xs font-bold uppercase text-tealbrand-700">Pagos y Plazo</span>
@@ -807,7 +1212,7 @@
         funed: {
           code: 'FU',
           title: 'FUNED (vía EDUK PRO)',
-          subtitle: 'Fundación Privada · Maestrías en Universidades Top 200 Mundial',
+          subtitle: 'Fundación Mexicana para la Educación, la Tecnología y la Ciencia · Universidades Top 200 Mundial',
           portal: 'https://funedmx.org',
           tabs: {
             fechas: () => `
@@ -819,29 +1224,63 @@
                   <h4 class="font-display font-bold text-navy-900">Proyección Convocatoria 2027</h4>
                   <p class="text-slate-700 text-xs sm:text-sm">Apertura estimada en <strong>marzo de 2027</strong> (ref. 2026 abrió el 3 de marzo).</p>
                   <p class="text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs mt-2">
-                    <strong>Alerta para Abril 2027:</strong> Programas que inicien después del 31 de marzo de 2027 deben esperar a la convocatoria 2027. Es muy justo para la inscripción de abril, pero viable para cubrir periodos posteriores si tu universidad está en el Top 200 (QS / Financial Times).
+                    <strong>Alerta para Abril 2027:</strong> Programas que inicien después del 31 de marzo de 2027 deben esperar a la convocatoria 2027. Es muy justo para la inscripción de abril, pero viable para cubrir periodos posteriores o la extensión de doble titulación si tu universidad está en el Top 200 (QS / Financial Times).
                   </p>
                 </div>
-              </div>
-            `,
-            financieras: () => `
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                  <span class="text-xs font-bold uppercase text-tealbrand-700">Niveles y Cobertura</span>
-                  <p class="text-navy-900 font-bold text-base">Maestrías Top 10 (Cat. 1) y Top 200 (Cat. 2)</p>
-                  <p class="text-xs text-slate-600">Rankings QS / Financial Times. Modalidad presencial, híbrida o en línea.</p>
-                </div>
-                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                  <span class="text-xs font-bold uppercase text-tealbrand-700">Moneda y Tasa</span>
-                  <p class="text-navy-900 font-bold text-base">6.5% anual fija en dólares (USD)</p>
-                  <p class="text-xs text-slate-600">Puede reducirse con convenios. Cuota de recuperación (~$7,000 MXN ref.).</p>
-                </div>
-                <div class="md:col-span-2 p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                  <span class="text-xs font-bold uppercase text-tealbrand-700">Gracia y Plazo</span>
-                  <p class="text-slate-700"><strong>6 meses de gracia</strong>; plazo de pago hasta <strong>5 años (Cat. 2)</strong> o <strong>8.5 años (Cat. 1)</strong>.</p>
+                <div class="p-5 rounded-2xl bg-teal-50 border border-teal-200 space-y-1.5">
+                  <h4 class="font-display font-bold text-navy-900">Convocatoria 2028 (primavera 2028): ventana ideal para la doble titulación</h4>
+                  <p class="text-slate-700 text-xs sm:text-sm">Si los 10 meses extra (nov 2028 – ago 2029) son en una universidad <strong>Top 200 mundial</strong> en el extranjero, puedes aplicar con holgura para financiar esa estancia en USD al 6.5% fijo (o ~0% efectivo con convenio), con 6 meses de gracia posteriores.</p>
                 </div>
               </div>
             `,
+            financieras: () => {
+              const cat = (title, range, rows) => `
+                <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white">
+                  <div class="px-4 py-3 bg-navy-900 text-white flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-bold text-sm">${title}</span>
+                    <span class="text-teal-300 font-bold text-sm">${range}</span>
+                  </div>
+                  <table class="w-full text-xs sm:text-sm">
+                    <tbody class="divide-y divide-slate-100">
+                      ${rows.map(r => `<tr><td class="px-4 py-2.5 text-slate-600">${r[0]}</td><td class="px-4 py-2.5 text-right font-semibold text-navy-900 whitespace-nowrap">${r[1]}</td></tr>`).join('')}
+                    </tbody>
+                  </table>
+                </div>`;
+              return `
+              <div class="space-y-5 text-sm">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                    <span class="text-xs font-bold uppercase text-tealbrand-700">Moneda y Tasa</span>
+                    <p class="text-navy-900 font-bold text-base">6.5% anual fija en USD</p>
+                    <p class="text-xs text-slate-600">Para ambas categorías. <strong>Beneficio de convenio:</strong> si la universidad tiene convenio con FUNED y otorga beca/descuento en colegiatura, suele compensar total o parcialmente los intereses (tasa efectiva cercana a 0%).</p>
+                  </div>
+                  <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                    <span class="text-xs font-bold uppercase text-tealbrand-700">Cuota de Recuperación</span>
+                    <p class="text-navy-900 font-bold text-base">$7,000 MXN</p>
+                    <p class="text-xs text-slate-600">Pago único en la etapa de formalización.</p>
+                  </div>
+                  <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                    <span class="text-xs font-bold uppercase text-tealbrand-700">Gracia y Plazo</span>
+                    <p class="text-navy-900 font-bold text-base">Estudios + 6 meses de gracia</p>
+                    <p class="text-xs text-slate-600">Plazo máximo de pago: <strong>5 años (Cat. 2)</strong> y <strong>8.5 años (Cat. 1)</strong>.</p>
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  ${cat('Categoría 1 · Top 10 mundial', '$13k – $60k USD', [
+                    ['MBA / Finanzas', 'Hasta $35,000 – $60,000 USD'],
+                    ['Políticas Públicas / Ingeniería', '$13,000 – $20,000 USD']
+                  ])}
+                  ${cat('Categoría 2 · Top 200 mundial / Top 100 programas', '$5k – $30k USD', [
+                    ['MBA / Finanzas', '$10,000 – $30,000 USD'],
+                    ['Ingeniería', '$10,000 – $18,000 USD'],
+                    ['Derecho / Afines', '$5,000 – $12,000 USD'],
+                    ['Otras áreas SECIHTI', '$1,000 – $15,000 USD']
+                  ])}
+                </div>
+                <p class="text-xs text-slate-500">Rangos típicos de referencia por área (rankings QS / Financial Times). Modalidad presencial, híbrida o en línea. Considera el riesgo cambiario: la deuda es en dólares.</p>
+              </div>
+              `;
+            },
             requisitos: () => `
               <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm">
                 <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
@@ -850,13 +1289,17 @@
                     <li>Nacionalidad mexicana y título profesional (o en trámite).</li>
                     <li>Promedio mínimo de <strong>8.0 / 10</strong>.</li>
                     <li>Mínimo <strong>1 año de experiencia laboral remunerada</strong> (no prácticas).</li>
-                    <li>Carta de aceptación a maestría Top 10 o Top 200 y buen historial crediticio.</li>
+                    <li>Carta de aceptación a universidad Top 10 o Top 200 (QS / Financial Times).</li>
+                    <li>Buen Buró de Crédito (<strong>Mi Score ≥ 680</strong> en Cat. 1).</li>
+                    <li><strong>Ingreso mínimo mensual del aspirante:</strong> $75,000 MXN (Cat. 1) / $10,000 MXN (Cat. 2).</li>
                   </ul>
                 </div>
                 <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
                   <h4 class="font-display font-bold text-navy-900">Aval e Inmueble (Obligatorio)</h4>
                   <ul class="space-y-2 text-slate-700 list-disc pl-5 text-xs sm:text-sm">
-                    <li>Obligatorio aval mexicano con <strong>inmueble libre de gravamen en México</strong>.</li>
+                    <li>Aval(es) mexicano(s) con <strong>inmueble en México libre de gravamen</strong>.</li>
+                    <li><strong>Cat. 1 (Top 10):</strong> ingreso mínimo mensual del aval(es) de <strong>$120,000 MXN</strong> y propiedad con valor mínimo de <strong>2.5 veces</strong> el apoyo solicitado.</li>
+                    <li><strong>Cat. 2 (Top 200):</strong> solvencia evaluada por Comité (referencia: mensualidad ≤ <strong>20% del ingreso mensual</strong> del aval).</li>
                     <li>Si el aval está casado por sociedad conyugal, también debe firmar el cónyuge.</li>
                   </ul>
                 </div>
@@ -877,7 +1320,7 @@
                   <ul class="list-disc pl-5 space-y-1.5 text-slate-700 text-xs sm:text-sm">
                     <li>Título profesional y comprobantes de experiencia laboral.</li>
                     <li>Documentos del aval e inmueble (Certificado de Libertad de Gravamen, boleta predial pagada; avalúo opcional).</li>
-                    <li>Pago de cuota de recuperación.</li>
+                    <li>Pago de cuota de recuperación (<strong>$7,000 MXN</strong>).</li>
                   </ul>
                 </div>
               </div>
@@ -1081,9 +1524,9 @@
                 <h3 class="font-display text-lg sm:text-xl font-extrabold text-navy-900">Línea de Tiempo: Maestría Base (18 meses)</h3>
                 <span class="px-3 py-1 rounded-full bg-navy-50 text-navy-900 text-xs font-bold">Abril 2027 – Octubre 2028</span>
               </div>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm">
+              <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 text-sm">
                 <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-                  <div class="flex items-center justify-between">
+                  <div class="flex items-center justify-between gap-2">
                     <span class="font-display font-bold text-navy-900">FIDERH (Banxico)</span>
                     <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Cubre 100% del plazo</span>
                   </div>
@@ -1094,16 +1537,31 @@
                   </div>
                 </div>
                 <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-                  <div class="flex items-center justify-between">
+                  <div class="flex items-center justify-between gap-2">
                     <span class="font-display font-bold text-navy-900">Estudia Más</span>
                     <span class="text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-full">Flexible y sin inmueble</span>
                   </div>
                   <div class="space-y-2 text-xs text-slate-600">
-                    <div class="p-2.5 rounded-xl bg-white border border-slate-200"><strong>Feb – Mar 2027:</strong> Firma contrato justo antes de iniciar clases.</div>
-                    <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900"><strong>Abr 2027 – Oct 2028:</strong> Mensualidades reducidas desde el primer mes.</div>
-                    <div class="p-2.5 rounded-xl bg-white border border-slate-200"><strong>Post-egreso:</strong> Hasta 36 meses (doble del estudio) para liquidar.</div>
+                    <div class="p-2.5 rounded-xl bg-white border border-slate-200"><strong>Feb – Mar 2027:</strong> Firma contrato justo antes de iniciar clases (pagas desde el mes de la firma).</div>
+                    <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900"><strong>Abr 2027 – Oct 2028:</strong> Mensualidades reducidas mientras estudias (sin gracia).</div>
+                    <div class="p-2.5 rounded-xl bg-white border border-slate-200"><strong>Plazo total:</strong> hasta 2× la duración (36 meses = 18 de estudio + 18 al egresar) o de 5 a 12 años con convenio.</div>
                   </div>
                 </div>
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-display font-bold text-navy-900">FUNED (EDUK PRO)</span>
+                    <span class="text-xs font-bold text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-full">Muy justo</span>
+                  </div>
+                  <div class="space-y-2 text-xs text-slate-600">
+                    <div class="p-2.5 rounded-xl bg-white border border-slate-200"><strong>Hoy (dic 2026):</strong> Convocatoria 2026 cerrada (cubría inicios hasta el 31 mar 2027).</div>
+                    <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900"><strong>~Mar 2027:</strong> Apertura estimada de la Convocatoria 2027: demasiado justo para la inscripción de abril.</div>
+                    <div class="p-2.5 rounded-xl bg-white border border-slate-200"><strong>Mejor uso:</strong> periodos posteriores o la doble titulación (Top 200 en el extranjero).</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+                <p class="text-xs text-slate-500">¿Cuánto pagarías en este escenario? Prueba tus montos y porcentajes.</p>
+                <button type="button" data-sim-months="18" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-tealbrand-600 hover:bg-tealbrand-700 text-white text-xs font-bold shadow-sm transition-colors">Simular 18 meses en la calculadora →</button>
               </div>
             </div>
           `;
@@ -1115,6 +1573,40 @@
                 <span class="px-3 py-1 rounded-full bg-teal-50 text-tealbrand-700 border border-teal-200 text-xs font-bold">Abril 2027 – Agosto 2029</span>
               </div>
 
+              <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 flex gap-3 items-start">
+                <span class="text-amber-600 font-bold text-lg leading-none">!</span>
+                <p class="text-xs sm:text-sm text-amber-900"><strong>Ninguna de las tres instituciones extiende un contrato de forma automática</strong> si inicialmente firmas solo por 18 meses; cada una ofrece mecanismos distintos para absorber los 10 meses adicionales.</p>
+              </div>
+
+              <!-- Mini línea de tiempo: estudios vs. FIDERH (Camino A) -->
+              <div class="space-y-2">
+                <div class="grid grid-cols-[84px_1fr] sm:grid-cols-[130px_1fr] items-center gap-3">
+                  <span class="text-xs font-bold text-slate-600">Estudios</span>
+                  <div class="flex gap-[2px] h-7">
+                    <div class="h-full rounded bg-navy-800 text-white text-[10px] sm:text-[11px] font-bold flex items-center px-2 whitespace-nowrap" style="width: 50%" title="Etapa base: abr 2027 – oct 2028">Base · 18 m</div>
+                    <div class="h-full rounded bg-tealbrand-600 text-white text-[10px] sm:text-[11px] font-bold flex items-center px-2 whitespace-nowrap" style="width: 27.78%" title="Doble titulación: nov 2028 – ago 2029">+10 m<span class="hidden sm:inline">&nbsp;doble tit.</span></div>
+                  </div>
+                </div>
+                <div class="grid grid-cols-[84px_1fr] sm:grid-cols-[130px_1fr] items-center gap-3">
+                  <span class="text-xs font-bold text-slate-600">FIDERH (Camino A)</span>
+                  <div class="flex gap-[2px] h-7">
+                    <div class="h-full rounded bg-slate-200 text-slate-700 text-[10px] sm:text-[11px] font-bold flex items-center px-2 whitespace-nowrap" style="width: 50%" title="Financiamiento: 0% de interés y sin pagos">0% · sin pagos</div>
+                    <div class="h-full rounded bg-teal-100 text-tealbrand-700 text-[10px] sm:text-[11px] font-bold flex items-center px-2 whitespace-nowrap" style="width: 33.33%" title="Periodo de gracia: nov 2028 – oct 2029">Gracia<span class="hidden sm:inline">&nbsp;· 12 m</span></div>
+                    <div class="h-full rounded bg-amber-100 text-amber-900 text-[10px] sm:text-[11px] font-bold flex items-center px-2 whitespace-nowrap" style="width: 16.67%" title="Etapa de pagos desde nov 2029">Pagos</div>
+                  </div>
+                </div>
+                <div class="grid grid-cols-[84px_1fr] sm:grid-cols-[130px_1fr] gap-3">
+                  <span></span>
+                  <div class="relative h-4 text-[10px] font-semibold text-slate-400">
+                    <span class="absolute left-0">abr 2027</span>
+                    <span class="absolute" style="left: 25%">2028</span>
+                    <span class="absolute" style="left: 58.33%">2029</span>
+                    <span class="absolute" style="left: 91.67%">2030</span>
+                  </div>
+                </div>
+                <p class="text-xs text-slate-500">La doble titulación (nov 2028 – ago 2029) cae completa dentro del año de gracia de FIDERH (nov 2028 – oct 2029): <strong class="text-navy-900">no pagas a FIDERH mientras la cursas</strong>. Pagos trimestrales desde nov 2029.</p>
+              </div>
+
               <!-- 3 Caminos FIDERH -->
               <div class="space-y-3">
                 <h4 class="font-display font-bold text-navy-900 text-sm">3 caminos posibles con FIDERH (tope máximo 24 meses por crédito)</h4>
@@ -1122,33 +1614,50 @@
                   <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
                     <span class="inline-block px-2 py-0.5 rounded-md bg-navy-900 text-white text-[11px] font-bold">Camino A</span>
                     <p class="font-bold text-navy-900">18 meses + Año de Gracia</p>
-                    <p class="text-slate-600 text-xs">Firmas por 18 meses. Tu gracia (Nov 2028–Oct 2029) cubre los 10 meses extra sin pagar todavía; fondeas la extensión con otra fuente.</p>
+                    <p class="text-slate-600 text-xs">Contratas FIDERH por los 18 meses base. Tu gracia (nov 2028 – oct 2029) corre mientras cursas los 10 meses extra (terminan en ago 2029): <strong>no pagas un solo peso a FIDERH</strong>. Fondeas la extensión con ahorros, beca, Estudia Más o FUNED.</p>
                   </div>
                   <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
                     <span class="inline-block px-2 py-0.5 rounded-md bg-tealbrand-600 text-white text-[11px] font-bold">Camino B</span>
                     <p class="font-bold text-navy-900">2° Crédito FIDERH</p>
-                    <p class="text-slate-600 text-xs">Viable porque 10 meses &gt; mínimo de 9 meses. Requiere carta de aceptación de la extensión y que el inmueble cubra <strong>ambos créditos</strong>.</p>
+                    <p class="text-slate-600 text-xs">Viable porque 10 meses supera el mínimo de 9. Requiere (a) carta de aceptación incondicional de la universidad socia por esos 10 meses (en el extranjero el tope sube a $400,000 MXN/año) y (b) que el inmueble y la capacidad del aval cubran la <strong>suma de ambos créditos</strong>.</p>
                   </div>
                   <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
                     <span class="inline-block px-2 py-0.5 rounded-md bg-slate-600 text-white text-[11px] font-bold">Camino C</span>
                     <p class="font-bold text-navy-900">Expediente integrado (28 m)</p>
-                    <p class="text-slate-600 text-xs">FIDERH financia los primeros <strong>24 meses</strong> (hasta Abr 2029) y cubres los últimos 4 meses por tu cuenta antes de entrar en gracia.</p>
+                    <p class="text-slate-600 text-xs">Si tu carta inicial ya especifica 28 meses continuos, FIDERH financia solo los primeros <strong>24 meses</strong> (abr 2027 – abr 2029); cubres los últimos 4 meses por tu cuenta y entras en gracia al terminar el mes 24 (pagos a partir de ~abril 2030).</p>
                   </div>
                 </div>
               </div>
 
-              <!-- Estudia Más por etapas -->
-              <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 text-xs sm:text-sm text-sky-900">
-                <strong>Estudia Más por etapas:</strong> Contrata primero solo los 18 meses para no inflar tu mensualidad desde el día 1. Al confirmar la doble titulación, solicita ampliación o segundo crédito (ojo: si los 10 meses son en el extranjero, pedirán obligado solidario en México).
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <!-- Estudia Más por etapas -->
+                <div class="p-5 rounded-2xl bg-sky-50 border border-sky-200 space-y-2 text-xs sm:text-sm text-sky-900">
+                  <p class="font-display font-bold text-navy-900 text-sm">Estudia Más: contratación por etapas</p>
+                  <ul class="list-disc pl-5 space-y-1.5">
+                    <li><strong>Recomendado:</strong> no contrates hoy los 28 meses si la doble titulación aún no está confirmada; pagarías mensualidades e intereses más altos desde abril 2027.</li>
+                    <li><strong>Al confirmarla (mediados de 2028):</strong> solicita ampliación o segundo crédito con la nueva carta de costos (sujeto a nueva evaluación de ingresos y Buró).</li>
+                    <li><strong>Riesgo de flujo y aval:</strong> si ya tienes un crédito activo, las mensualidades se suman; si los 10 meses son en el extranjero, te exigirán obligado solidario en México.</li>
+                  </ul>
+                </div>
+                <!-- FUNED para la extensión -->
+                <div class="p-5 rounded-2xl bg-teal-50 border border-teal-200 space-y-2 text-xs sm:text-sm text-slate-700">
+                  <p class="font-display font-bold text-navy-900 text-sm">FUNED: gran oportunidad para los 10 meses extra</p>
+                  <ul class="list-disc pl-5 space-y-1.5">
+                    <li><strong>Etapa base (abril 2027):</strong> llega demasiado justo (convocatoria 2026 cerrada; la 2027 abriría ~marzo).</li>
+                    <li><strong>Extensión (nov 2028 – ago 2029):</strong> si es en una universidad Top 200 en el extranjero, aplica con holgura en la <strong>Convocatoria FUNED 2028</strong> (primavera 2028): USD al 6.5% fijo (o ~0% efectivo con convenio) + 6 meses de gracia.</li>
+                    <li><strong>Ojo:</strong> riesgo cambiario (deuda en USD) y también requiere inmueble libre de gravamen.</li>
+                  </ul>
+                </div>
               </div>
 
               <!-- Estrategia Híbrida Recomendada -->
               <div class="p-5 rounded-2xl bg-gradient-to-r from-navy-900 to-navy-800 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="space-y-1">
                   <span class="text-xs font-bold uppercase tracking-wider text-teal-300">Estrategia Híbrida Recomendada</span>
-                  <p class="font-display font-bold text-base">FIDERH para los primeros 18 meses + 2° FIDERH o Estudia Más durante el año de gracia</p>
-                  <p class="text-xs text-slate-300">Aprovechas 0% de interés en la base y evitas empalmar pagos mientras cursas la doble titulación.</p>
+                  <p class="font-display font-bold text-base">FIDERH en meses 1–18 + (a) 2° FIDERH, (b) FUNED o (c) Estudia Más durante el año de gracia</p>
+                  <p class="text-xs text-slate-300">Aprovechas 0% de interés en la base y evitas empalmar pagos mientras cursas la doble titulación. Usa la Matriz de Decisión de abajo para tu perfil.</p>
                 </div>
+                <button type="button" data-sim-months="28" class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-navy-900 hover:bg-teal-50 text-xs font-bold shadow-sm transition-colors">Simular 28 meses →</button>
               </div>
             </div>
           `;
@@ -1165,13 +1674,18 @@
       const STORAGE_KEY = 'creditos_mx_checklist_2026_v1';
       const CHECKLIST_DATA = [
         { id: 'doc1', title: 'INE o Pasaporte vigente', tags: ['FIDERH', 'Estudia Más', 'FUNED'], note: 'Solicitante y aval/obligado solidario.' },
+        { id: 'doc15', title: 'Solicitud FIDERH impresa con foto infantil y firmas', tags: ['FIDERH'], note: 'Firma del aval en original (1° separador).' },
         { id: 'doc2', title: 'Comprobante de domicilio reciente', tags: ['FIDERH', 'Estudia Más'], note: 'Antigüedad máxima 2–3 meses (a nombre propio o padres).' },
+        { id: 'doc16', title: 'CURP impresa', tags: ['FIDERH'], note: '2° separador del expediente.' },
         { id: 'doc3', title: 'Carta de aceptación incondicional', tags: ['FIDERH', 'FUNED'], note: 'Definitiva, con fechas exactas y modalidad.' },
         { id: 'doc4', title: 'Carta o documento oficial de costos', tags: ['FIDERH', 'Estudia Más'], note: 'Emitido por la universidad con colegiaturas.' },
+        { id: 'doc17', title: 'Programa con materias, fechas exactas y constancia de modalidad', tags: ['FIDERH'], note: 'Día/mes/año; la 1ª Conv. 2027 excluye programas 100% en línea.' },
+        { id: 'doc18', title: 'Constancia de otras becas (si aplica)', tags: ['FIDERH'], note: 'Si combinas beca + crédito, va en el 4° separador.' },
         { id: 'doc5', title: 'Título / Cédula y Kárdex con promedio final', tags: ['FIDERH', 'FUNED'], note: 'Mín. 7.8 FIDERH · Mín. 8.0 FUNED.' },
         { id: 'doc6', title: 'Certificado oficial de segundo idioma', tags: ['FIDERH'], note: 'Vigencia < 2 años (20% desc. TOEFL iBT con FIDERH).' },
         { id: 'doc7', title: 'Constancia de Situación Fiscal (SAT)', tags: ['FUNED'], note: 'Requerida en Etapa 1 de EDUK PRO.' },
         { id: 'doc8', title: 'Comprobantes de experiencia laboral', tags: ['FUNED'], note: 'Mínimo 1 año remunerado (no prácticas).' },
+        { id: 'doc19', title: 'Pago de cuota de recuperación FUNED', tags: ['FUNED'], note: '$7,000 MXN (pago único en la etapa de formalización).' },
         { id: 'doc9', title: 'Reporte Especial de Buró + Mi Score', tags: ['FIDERH', 'Estudia Más', 'FUNED'], note: 'Exclusivamente Buró de Crédito para FIDERH.' },
         { id: 'doc10', title: 'Aval / Obligado solidario confirmado', tags: ['FIDERH', 'Estudia Más', 'FUNED'], note: 'Opcional en Estudia Más MX; obligatorio en FIDERH/FUNED.' },
         { id: 'doc11', title: 'Comprobantes de ingresos (últimos 3 meses)', tags: ['FIDERH', 'Estudia Más'], note: 'Nómina, estados de cuenta o declaración.' },
@@ -1248,6 +1762,13 @@
         updateProgress();
       }
 
+      // Etiquetas de filtro con conteo dinámico
+      document.querySelectorAll('.chk-filter-btn').forEach(btn => {
+        const f = btn.dataset.chkFilter;
+        const n = f === 'all' ? CHECKLIST_DATA.length : CHECKLIST_DATA.filter(item => item.tags.includes(f)).length;
+        btn.textContent = `${f === 'all' ? 'Todos' : f} (${n})`;
+      });
+
       document.querySelectorAll('.chk-filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           activeChkFilter = btn.dataset.chkFilter;
@@ -1290,6 +1811,1025 @@
       });
 
       renderChecklist();
+    })();
+  </script>
+  <!-- ==================== MATRIZ DE DECISIÓN · RUTA CRÍTICA · CALCULADORA ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------------------------------------------------------
+      // A. MATRIZ DE DECISIÓN (Estrategia Híbrida Óptima)
+      // ---------------------------------------------------------
+      const dm = { modalidad: 'presencial', inmueble: 'si', promedio: 'si', doble: 'si', top200: 'no' };
+      const dmResult = document.getElementById('dm-result');
+      const dmQ5 = document.getElementById('dm-q5');
+
+      function dmOption(letter, title, text, highlight) {
+        return `
+          <li class="p-3.5 rounded-xl border ${highlight ? 'bg-teal-50 border-teal-300' : 'bg-white border-slate-200'}">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-navy-900 text-white text-[11px] font-bold">${letter}</span>
+              <span class="font-semibold text-navy-900 text-sm">${title}</span>
+              ${highlight ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-tealbrand-600 text-white">Recomendado</span>' : ''}
+            </div>
+            <p class="text-xs text-slate-600 mt-1.5">${text}</p>
+          </li>`;
+      }
+
+      function renderDecision() {
+        document.querySelectorAll('.dm-btn').forEach(b => {
+          const active = dm[b.dataset.dmQ] === b.dataset.dmV;
+          b.classList.toggle('bg-white', active);
+          b.classList.toggle('text-navy-900', active);
+          b.classList.toggle('shadow-sm', active);
+          b.classList.toggle('text-slate-500', !active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        const doble = dm.doble === 'si';
+        dmQ5.classList.toggle('opacity-40', !doble);
+        dmQ5.querySelectorAll('button').forEach(b => { b.disabled = !doble; });
+
+        const fiderhOk = dm.modalidad === 'presencial' && dm.inmueble === 'si' && dm.promedio === 'si';
+        const top200 = doble && dm.top200 === 'si';
+        const alerts = [];
+        if (dm.modalidad === 'linea') alerts.push('La 1ª Convocatoria 2027 de FIDERH <strong>no financia programas 100% en línea</strong>.');
+        if (dm.inmueble === 'no') alerts.push('FIDERH y FUNED exigen <strong>inmueble libre de gravamen</strong>; Estudia Más no lo requiere.');
+        if (dm.promedio === 'no') alerts.push('FIDERH pide promedio mínimo de <strong>7.8</strong> (FUNED, 8.0); Estudia Más no tiene promedio mínimo fijo.');
+
+        let base;
+        let ext = '';
+        let extSim = null;
+        if (fiderhOk) {
+          base = { inst: 'FIDERH', sim: 'fiderh', badge: '1ª Convocatoria 2027', text: 'Asegura <strong>0% de interés</strong> durante estudios, 12 meses de gracia y tasa baja (75% del CPP) a 10 años. Entrega tu expediente del 18 ene al 2 feb 2027.' };
+          if (doble) {
+            ext = `
+              <ul class="space-y-2">
+                ${dmOption('a', '2° crédito FIDERH', 'Si el inmueble en garantía y la capacidad del aval alcanzan para la suma de ambos créditos. Los 10 meses superan el mínimo de 9.', !top200)}
+                ${dmOption('b', 'FUNED (Convocatoria 2028)', 'Si la universidad socia es Top 200 con convenio: USD al 6.5% fijo (o ~0% efectivo con convenio) y 6 meses de gracia. Requiere promedio ≥ 8.0 y 1 año de experiencia laboral.', top200)}
+                ${dmOption('c', 'Estudia Más', 'Si prefieres rapidez sin trámites de propiedad (obligado solidario en México si la extensión es en el extranjero).', false)}
+              </ul>
+              <p class="text-xs text-slate-500">Mientras cursas estos 10 meses, FIDERH está congelado en su <strong>año de gracia</strong> (nov 2028 – oct 2029): no le pagas nada.</p>`;
+            extSim = top200 ? { inst: 'FUNED', sim: 'funed', sede: 'ext' } : { inst: '2° FIDERH', sim: 'fiderh', sede: '' };
+          }
+        } else {
+          base = { inst: 'Estudia Más', sim: 'estudiamas', badge: 'Ventanilla permanente', text: 'Sin inmueble, sin promedio mínimo y acepta programas 100% en línea. <strong>Firma en feb/mar 2027</strong>, justo antes de clases: pagas desde el mes de la firma.' };
+          if (doble) {
+            const funedAlt = top200 && dm.inmueble === 'si' && dm.promedio === 'si';
+            ext = `
+              <ul class="space-y-2">
+                ${dmOption('a', 'Ampliación por etapas con Estudia Más', 'Solicítala al confirmar la doble titulación (mediados de 2028) con la nueva carta de costos. Prevé obligado solidario en México si los 10 meses son en el extranjero.', !funedAlt)}
+                ${funedAlt ? dmOption('b', 'Alternativa: FUNED (Convocatoria 2028)', 'Como la universidad socia es Top 200 y tienes inmueble, FUNED (acepta modalidad en línea) puede financiar la extensión si cumples promedio ≥ 8.0 y 1 año de experiencia.', true) : ''}
+              </ul>`;
+            extSim = funedAlt ? { inst: 'FUNED', sim: 'funed', sede: 'ext' } : { inst: 'Estudia Más', sim: 'estudiamas', sede: top200 ? 'ext' : '' };
+          }
+        }
+
+        dmResult.innerHTML = `
+          ${alerts.length ? `<div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-900 space-y-1">${alerts.map(a => `<p>• ${a}</p>`).join('')}</div>` : ''}
+          <div class="p-5 rounded-2xl bg-gradient-to-r from-navy-900 to-navy-800 text-white space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-teal-300">Meses 1–18 · abr 2027 – oct 2028</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold">${base.badge}</span>
+            </div>
+            <p class="font-display font-bold text-lg">Financia con ${base.inst}</p>
+            <p class="text-xs sm:text-sm text-slate-200">${base.text}</p>
+          </div>
+          ${doble ? `
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-tealbrand-700">Meses 19–28 · nov 2028 – ago 2029 (doble titulación)</span>
+            ${ext}
+          </div>` : `
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-600">Sin doble titulación tu programa termina en oct 2028${fiderhOk ? ' y tu gracia de FIDERH corre de nov 2028 a oct 2029.' : '.'}</div>`}
+          <div class="flex flex-wrap justify-end gap-2">
+            <button type="button" data-sim-months="18" data-sim-start="2027-04" data-sim-inst="${base.sim}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-tealbrand-600 hover:bg-tealbrand-700 text-white text-xs font-bold shadow-sm transition-colors">Simular meses 1–18 con ${base.inst} →</button>
+            ${extSim ? `<button type="button" data-sim-months="10" data-sim-start="2028-11" data-sim-inst="${extSim.sim}" data-sim-sede="${extSim.sede}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-navy-900 text-xs font-bold transition-colors">Simular la extensión (10 meses) con ${extSim.inst} →</button>` : ''}
+          </div>`;
+      }
+
+      document.querySelectorAll('.dm-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          dm[b.dataset.dmQ] = b.dataset.dmV;
+          renderDecision();
+        });
+      });
+      renderDecision();
+
+      // ---------------------------------------------------------
+      // B. RUTA CRÍTICA (Dic 2026 – Abr 2027)
+      // ---------------------------------------------------------
+      const RUTA_KEY = 'creditos_mx_ruta_2026_v1';
+      const RUTA = [
+        { id: 'r1', when: 'Semana 1–2 · Dic 2026', from: '2026-12-01', to: '2026-12-14', urgent: true, tags: ['FIDERH', 'FUNED'],
+          title: 'Tramitar el Certificado de Libertad de Gravamen',
+          text: 'Ante el Registro Público de la Propiedad: cierra por vacaciones de fin de año y es indispensable para FIDERH.' },
+        { id: 'r2', when: 'Dic 2026', from: '2026-12-01', to: '2026-12-31', tags: ['FIDERH'],
+          title: 'Crear cuenta en fiderh.org.mx y revisar las bases',
+          text: 'Revisa el PDF de bases de la 1ª Convocatoria 2027 y tramita la carta de aceptación incondicional + certificado de idioma vigente.' },
+        { id: 'r3', when: 'Principios de ene 2027', from: '2027-01-01', to: '2027-01-17', tags: ['FIDERH'],
+          title: 'Buró, escrituras y armado del fólder azul',
+          text: 'Descarga Reporte Especial de Buró + Mi Score (solicitante y aval), reúne escrituras, predial pagado y recibos de ingresos, y arma el fólder azul con 6 separadores.' },
+        { id: 'r4', when: '18 ene – 2 feb 2027', from: '2027-01-18', to: '2027-02-02', tags: ['FIDERH'],
+          title: 'Entregar el expediente físico de FIDERH',
+          text: 'Presencial (9:30 a 13:30 h) o por mensajería en Gante No. 21, CDMX, según la inicial de tu apellido paterno.' },
+        { id: 'r5', when: 'Feb – Mar 2027 · Plan B / Complemento', from: '2027-02-01', to: '2027-03-31', tags: ['Estudia Más'],
+          title: 'Formalizar Estudia Más (si optas por esta vía)',
+          text: 'Formaliza la solicitud y firma el contrato justo antes de iniciar clases para no adelantar mensualidades.' },
+        { id: 'r6', when: '19 mar 2027', from: '2027-03-19', to: '2027-03-19', tags: ['FIDERH'],
+          title: 'Consultar resultados oficiales de FIDERH',
+          text: 'Prevé cobertura o prórroga universitaria para el pago inicial de abril de 2027.' }
+      ];
+      let rutaState = {};
+      try {
+        rutaState = JSON.parse(localStorage.getItem(RUTA_KEY) || '{}') || {};
+      } catch (e) {
+        rutaState = {};
+      }
+      const rutaList = document.getElementById('ruta-list');
+      const DAY_MS = 86400000;
+      const parseDay = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+
+      function rutaStatus(item, today) {
+        if (rutaState[item.id]) return { label: 'Completado', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
+        const from = parseDay(item.from);
+        const to = parseDay(item.to);
+        if (today < from) {
+          const days = Math.round((from - today) / DAY_MS);
+          return { label: days === 1 ? 'Empieza mañana' : `Empieza en ${days} días`, cls: 'bg-slate-50 text-slate-600 border-slate-200' };
+        }
+        if (today <= to) {
+          const left = Math.round((to - today) / DAY_MS);
+          return {
+            label: left === 0 ? 'En curso · último día' : `En curso · quedan ${left} días`,
+            cls: item.urgent ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-teal-50 text-tealbrand-700 border-teal-200'
+          };
+        }
+        return { label: 'Fecha pasada', cls: 'bg-amber-50 text-amber-800 border-amber-200' };
+      }
+
+      function renderRuta() {
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        document.getElementById('ruta-today').textContent = `Hoy: ${today.toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' })}`;
+        const done = RUTA.filter(r => rutaState[r.id]).length;
+        document.getElementById('ruta-count').textContent = `${done} de ${RUTA.length} pasos completados`;
+        rutaList.innerHTML = RUTA.map((r, idx) => {
+          const st = rutaStatus(r, today);
+          const isDone = !!rutaState[r.id];
+          const last = idx === RUTA.length - 1;
+          return `
+            <li class="flex gap-4">
+              <div class="flex flex-col items-center">
+                <input type="checkbox" id="ruta-${r.id}" data-ruta-id="${r.id}" ${isDone ? 'checked' : ''} class="ruta-box mt-1 w-5 h-5 rounded text-tealbrand-600 focus:ring-tealbrand-600 border-slate-300 cursor-pointer" />
+                ${last ? '' : '<span class="flex-1 w-px bg-slate-200 my-1.5"></span>'}
+              </div>
+              <label for="ruta-${r.id}" class="flex-1 cursor-pointer ${last ? '' : 'pb-6'}">
+                <span class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-bold text-slate-500">${r.when}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${st.cls}">${st.label}</span>
+                  ${r.urgent && !isDone ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-700 border border-rose-200">¡URGENTE!</span>' : ''}
+                </span>
+                <span class="block font-semibold text-sm sm:text-base mt-1 ${isDone ? 'line-through text-slate-400' : 'text-navy-900'}">${r.title}</span>
+                <span class="block text-xs sm:text-sm text-slate-600 mt-0.5">${r.text}</span>
+                <span class="flex flex-wrap gap-1 mt-2">${r.tags.map(t => `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-50 border border-slate-200 text-slate-600">${t}</span>`).join('')}</span>
+              </label>
+            </li>`;
+        }).join('');
+        rutaList.querySelectorAll('.ruta-box').forEach(box => {
+          box.addEventListener('change', (e) => {
+            const focusId = e.target.id;
+            rutaState[e.target.dataset.rutaId] = e.target.checked;
+            try { localStorage.setItem(RUTA_KEY, JSON.stringify(rutaState)); } catch (err) {}
+            renderRuta();
+            const again = document.getElementById(focusId);
+            if (again) again.focus();
+          });
+        });
+      }
+      renderRuta();
+
+      // ---------------------------------------------------------
+      // C. CALCULADORA: BECA + CRÉDITO + TÚ
+      // ---------------------------------------------------------
+      const $ = (id) => document.getElementById(id);
+      const CALC_KEY = 'creditos_mx_calc_2026_v1';
+      const MONTHS_ES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+      const INST_NAMES = { fiderh: 'FIDERH', estudiamas: 'Estudia Más', funed: 'FUNED' };
+      const fmtMXN = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', maximumFractionDigits: 0 });
+      const fmtUSD = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+      const fmtInt = new Intl.NumberFormat('es-MX', { maximumFractionDigits: 0 });
+      const fmtCompact = new Intl.NumberFormat('es-MX', { notation: 'compact', maximumFractionDigits: 1 });
+      const money = (v) => fmtMXN.format(Math.round(v || 0));
+      const usd = (v) => fmtUSD.format(Math.round(v || 0));
+      const pct = (v) => `${(Math.round(v * 10) / 10).toLocaleString('es-MX')}%`;
+      const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+      const num = (v, d) => { const n = Number(v); return Number.isFinite(n) ? n : d; };
+      const round1 = (v) => Math.round(v * 10) / 10;
+
+      const DEFAULTS = {
+        total: 500000, months: 18, start: '2027-04', sede: 'mx', modalidad: 'presencial',
+        becaPct: 20, creditoPct: 60, inst: 'fiderh',
+        fiderhRate: 5.5,
+        emRate: 12, emTermYears: 0, emFeePct: 0,
+        funedRate: 6.5, funedCat: 2, fx: 18.5
+      };
+      let S = Object.assign({}, DEFAULTS);
+      try {
+        const saved = JSON.parse(localStorage.getItem(CALC_KEY) || 'null');
+        if (saved && typeof saved === 'object') S = Object.assign({}, DEFAULTS, saved);
+      } catch (e) {}
+
+      function sanitize() {
+        S.total = clamp(Math.round(num(S.total, DEFAULTS.total)), 0, 99999999);
+        S.months = clamp(Math.round(num(S.months, DEFAULTS.months)), 1, 120);
+        if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(String(S.start))) S.start = DEFAULTS.start;
+        if (!['mx', 'ext'].includes(S.sede)) S.sede = 'mx';
+        if (!['presencial', 'linea'].includes(S.modalidad)) S.modalidad = 'presencial';
+        if (!['fiderh', 'estudiamas', 'funed'].includes(S.inst)) S.inst = 'fiderh';
+        S.becaPct = round1(clamp(num(S.becaPct, 0), 0, 100));
+        S.creditoPct = round1(clamp(num(S.creditoPct, 0), 0, 100 - S.becaPct));
+        S.fiderhRate = clamp(num(S.fiderhRate, 5.5), 0, 30);
+        S.emRate = clamp(num(S.emRate, 12), 0, 60);
+        S.emTermYears = [0, 5, 8, 10, 12].includes(Number(S.emTermYears)) ? Number(S.emTermYears) : 0;
+        S.emFeePct = clamp(num(S.emFeePct, 0), 0, 10);
+        S.funedRate = clamp(num(S.funedRate, 6.5), 0, 30);
+        S.funedCat = Number(S.funedCat) === 1 ? 1 : 2;
+        S.fx = clamp(num(S.fx, 18.5), 1, 100);
+      }
+      sanitize();
+
+      function saveCalc() {
+        try { localStorage.setItem(CALC_KEY, JSON.stringify(S)); } catch (e) {}
+      }
+
+      // Meses como índice absoluto (año × 12 + mes). Convención de la guía: abr 2027 + 18 meses = oct 2028.
+      const ymToIdx = (ym) => { const [y, m] = ym.split('-').map(Number); return y * 12 + (m - 1); };
+      const idxToYm = (i) => `${Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, '0')}`;
+      const idxLabel = (i) => `${MONTHS_ES[((i % 12) + 12) % 12]} ${Math.floor(i / 12)}`;
+      const range = (a, b) => (a === b ? idxLabel(a) : `${idxLabel(a)} – ${idxLabel(b)}`);
+
+      // Pago periódico de un préstamo amortizable
+      function pmt(principal, ratePerPeriod, n) {
+        if (n <= 0) return principal;
+        if (ratePerPeriod === 0) return principal / n;
+        return principal * ratePerPeriod / (1 - Math.pow(1 + ratePerPeriod, -n));
+      }
+
+      function derive() {
+        const beca = S.total * S.becaPct / 100;
+        const credito = S.total * S.creditoPct / 100;
+        const propio = Math.max(0, S.total - beca - credito);
+        const propioPct = Math.max(0, round1(100 - S.becaPct - S.creditoPct));
+        const startIdx = ymToIdx(S.start);
+        return { beca, credito, propio, propioPct, startIdx, endIdx: startIdx + S.months };
+      }
+
+      // ---- FIDERH: 0% en estudios · gracia 12 m (interés único de 9 m diferido) · 40 pagos trimestrales
+      function simFiderh(d) {
+        const P = d.credito;
+        const r = S.fiderhRate / 100;
+        const financed = Math.min(S.months, 24);
+        const finEnd = d.startIdx + financed;
+        const payFrom = finEnd + 13;
+        const n = 40;
+        const deferred = P * r * 9 / 12;
+        const pay = pmt(P + deferred, r / 4, n);
+        const totalPaid = pay * n;
+        const flows = [];
+        for (let k = 0; k < n; k++) flows.push({ idx: payFrom + 3 * k, amount: pay });
+        const capTotal = S.sede === 'ext' ? 800000 : 600000;
+        const capYear = S.sede === 'ext' ? 400000 : 300000;
+        const cap = Math.min(capTotal, capYear * financed / 12);
+        const alerts = [];
+        if (S.modalidad === 'linea') alerts.push({ tone: 'rose', title: 'Modalidad no elegible', text: 'La 1ª Convocatoria 2027 establece que los programas 100% en línea no son sujetos a financiamiento.' });
+        if (S.months < 9) alerts.push({ tone: 'rose', title: 'Programa menor a 9 meses', text: 'FIDERH no financia programas con duración menor a 9 meses.' });
+        if (P > cap + 1) alerts.push({ tone: 'rose', title: `Supera el tope de FIDERH por ${money(P - cap)}`, text: `Tope de referencia ${S.sede === 'ext' ? 'en el extranjero' : 'en México'}: ${money(capYear)} por año (${money(cap)} para ${financed} meses; máximo ${money(capTotal)}).`, fix: cap });
+        if (S.months > 24) alerts.push({ tone: 'amber', title: 'FIDERH financia máximo 24 meses por crédito', text: `Tu programa dura ${S.months} meses: la simulación usa el Camino C (gracia al terminar el mes 24, en ${idxLabel(finEnd)}). Los últimos ${S.months - 24} meses deben cubrirse con otra fuente o con un 2° crédito (mínimo 9 meses).` });
+        if (P > 0) alerts.push({ tone: 'sky', title: 'Garantías para este monto', text: `Inmueble en México libre de gravamen con valor ≥ ${money(P)}. Aval de 18 a 68 años; regla de capacidad (15% de su ingreso × 120): ingreso mensual de referencia ≥ ${money(P / 18)}.` });
+        alerts.push({ tone: 'emerald', title: 'A tu favor', text: 'Sin comisión por apertura ni penalización por pagos anticipados a capital. El pago puntual puede otorgar reducción o cancelación de intereses (no incluido en el cálculo).' });
+        return {
+          key: 'fiderh', P, per: 'trimestre', perShort: 'trim.',
+          studyMonthly: 0, studyMax: 0,
+          payment: pay, monthlyEq: pay / 3,
+          firstFull: payFrom, last: payFrom + 3 * (n - 1), count: n,
+          interest: totalPaid - P, fees: 0, totalPaid,
+          flows, cap, rateLabel: `0% estudios · ${pct(S.fiderhRate)} en pagos`,
+          phases: [
+            { from: d.startIdx, to: finEnd, tone: 'slate', title: 'Estudios: 0% de interés y sin pagos', note: S.months > 24 ? `FIDERH financia ${financed} de tus ${S.months} meses.` : 'Depósitos a tu cuenta contra envío de constancias/calificaciones.' },
+            { from: finEnd + 1, to: finEnd + 12, tone: 'teal', title: 'Periodo de gracia: 12 meses sin pagos', note: `Interés único de los primeros 9 meses (${money(deferred)}) que se difiere a la etapa de pagos.` },
+            { from: payFrom, to: payFrom + 119, tone: 'navy', title: `40 pagos trimestrales de ${money(pay)}`, note: `≈ ${money(pay / 3)} al mes · tasa supuesta ${pct(S.fiderhRate)} (75% del CPP) · 10 años.` }
+          ],
+          alerts
+        };
+      }
+
+      // ---- Estudia Más: sin gracia · durante estudios pagas intereses de lo dispuesto · al egresar amortizas el saldo
+      function simEstudiaMas(d) {
+        const P = d.credito;
+        const i = S.emRate / 100 / 12;
+        const totalTerm = S.emTermYears ? S.emTermYears * 12 : 2 * S.months;
+        const R = Math.max(1, totalTerm - S.months);
+        const fee = P * S.emFeePct / 100;
+        const flows = [];
+        if (fee > 0) flows.push({ idx: d.startIdx - 1, amount: fee });
+        let studyInterest = 0;
+        let studyMax = 0;
+        for (let k = 0; k < S.months; k++) {
+          const p = (P * (k + 1) / S.months) * i;
+          studyInterest += p;
+          studyMax = Math.max(studyMax, p);
+          flows.push({ idx: d.startIdx + k, amount: p });
+        }
+        const pay = pmt(P, i, R);
+        const payFrom = d.endIdx + 1;
+        for (let k = 0; k < R; k++) flows.push({ idx: payFrom + k, amount: pay });
+        const interest = studyInterest + pay * R - P;
+        const alerts = [];
+        if (P > 0 && P < 7500) alerts.push({ tone: 'amber', title: 'Por debajo del monto mínimo', text: 'Estudia Más financia desde $7,500 MXN.' });
+        if (P > 1000000) alerts.push({ tone: 'rose', title: `Supera la referencia de ~$1,000,000 MXN por ${money(P - 1000000)}`, text: 'El monto máximo depende de tu capacidad de pago y del convenio universitario (hasta el 100% de colegiaturas).', fix: 1000000 });
+        alerts.push({ tone: 'amber', title: 'Sin periodo de gracia', text: `Pagas desde el mes en que firmas: conviene firmar justo antes de iniciar clases (≈ ${range(d.startIdx - 2, d.startIdx - 1)}).` });
+        alerts.push(S.sede === 'ext'
+          ? { tone: 'amber', title: 'Obligado solidario obligatorio', text: 'Para estudiar en el extranjero necesitas un obligado solidario residente en México (padre, madre, tutor o cónyuge; 25–62 años o hasta 65 con excelente historial, buen Buró y 3 meses de ingresos).' }
+          : { tone: 'sky', title: 'Obligado solidario opcional', text: 'En México es opcional si tus ingresos y Buró respaldan el monto. No requiere garantía inmobiliaria.' });
+        alerts.push({ tone: 'sky', title: 'Qué financia', text: `Inscripción, colegiaturas y titulación con pago directo a la universidad; no entrega efectivo para manutención. Pide comprobantes de ingresos propios de los últimos 3 meses.${S.emFeePct === 0 ? ' Suele cobrar comisión por apertura: agrégala en los supuestos si ya la conoces.' : ''}` });
+        return {
+          key: 'estudiamas', P, per: 'mes', perShort: 'mes',
+          studyMonthly: S.months ? studyInterest / S.months : 0, studyMax,
+          payment: pay, monthlyEq: pay,
+          firstFull: payFrom, last: payFrom + R - 1, count: S.months + R,
+          interest, fees: fee, totalPaid: P + interest + fee,
+          flows, cap: 1000000, rateLabel: `${pct(S.emRate)} anual`,
+          phases: [
+            { from: d.startIdx - 1, to: d.startIdx - 1, tone: 'amber', title: 'Firma del contrato', note: fee > 0 ? `Comisión por apertura: ${money(fee)} (pago único). Las mensualidades empiezan el mes de la firma.` : 'Las mensualidades empiezan el mismo mes de la firma.' },
+            { from: d.startIdx, to: d.endIdx, tone: 'slate', title: 'Mensualidades reducidas mientras estudias', note: `Solo intereses de lo dispuesto: de ${money(P / S.months * i)} a ${money(studyMax)} al mes (supuesto de disposición uniforme).` },
+            { from: payFrom, to: payFrom + R - 1, tone: 'navy', title: `${R} mensualidades de ${money(pay)}`, note: `Tasa supuesta ${pct(S.emRate)} anual · plazo total ${totalTerm} meses ${S.emTermYears ? '(con convenio)' : '(plazo espejo: 2× la duración)'}.` }
+          ],
+          alerts
+        };
+      }
+
+      // ---- FUNED: USD al 6.5% fijo · intereses de estudios y gracia capitalizados (supuesto conservador)
+      function simFuned(d) {
+        const Pmxn = d.credito;
+        const P = Pmxn / S.fx;
+        const r = S.funedRate / 100;
+        const n = S.funedCat === 1 ? 102 : 60;
+        const studyInt = P * r * (S.months / 12) / 2;
+        const graceInt = P * r * 6 / 12;
+        const payUsd = pmt(P + studyInt + graceInt, r / 12, n);
+        const pay = payUsd * S.fx;
+        const payFrom = d.endIdx + 7;
+        const fee = Pmxn > 0 ? 7000 : 0;
+        const flows = [];
+        if (fee) flows.push({ idx: d.startIdx - 1, amount: fee });
+        for (let k = 0; k < n; k++) flows.push({ idx: payFrom + k, amount: pay });
+        const interest = (payUsd * n - P) * S.fx;
+        const lim = S.funedCat === 1 ? [13000, 60000] : [5000, 30000];
+        const alerts = [];
+        if (S.sede === 'mx') alerts.push({ tone: 'rose', title: 'FUNED financia posgrados en el extranjero', text: 'Aplica a universidades Top 10 (Cat. 1) o Top 200 mundial (Cat. 2) según QS / Financial Times. Cambia la sede a "Extranjero" para simular.' });
+        if (P > lim[1] + 0.5) alerts.push({ tone: 'rose', title: `Supera el rango típico de Cat. ${S.funedCat} por ${usd(P - lim[1])}`, text: `Hasta ${usd(lim[1])} (≈ ${money(lim[1] * S.fx)} al tipo de cambio supuesto).`, fix: lim[1] * S.fx });
+        if (P > 0 && P < lim[0]) alerts.push({ tone: 'amber', title: 'Por debajo del rango típico', text: `La Cat. ${S.funedCat} suele financiar desde ${usd(lim[0])}.` });
+        alerts.push({ tone: 'amber', title: 'Estatus: convocatoria cerrada', text: 'La convocatoria 2026 cerró; la 2027 abriría ~marzo 2027 (muy justo para un inicio en abril 2027). Ideal para la doble titulación vía Convocatoria 2028.' });
+        if (Pmxn > 0) alerts.push({ tone: 'sky', title: 'Riesgo cambiario', text: `Tu deuda es en dólares: si el tipo de cambio sube 10% (a ${(S.fx * 1.1).toFixed(2)} MXN), tu mensualidad pasaría de ${money(pay)} a ${money(pay * 1.1)}.` });
+        if (Pmxn > 0) alerts.push({ tone: 'sky', title: 'Requisitos para este monto', text: S.funedCat === 1
+          ? `Tu ingreso ≥ $75,000 MXN/mes y Mi Score ≥ 680. Aval(es) con ingreso ≥ $120,000 MXN/mes e inmueble libre de gravamen con valor ≥ ${money(2.5 * Pmxn)} (2.5× el apoyo).`
+          : `Tu ingreso ≥ $10,000 MXN/mes. Aval con inmueble libre de gravamen; referencia del Comité: mensualidad ≤ 20% de su ingreso → ingreso ≥ ${money(pay * 5)}/mes.` });
+        alerts.push(S.funedRate === 0
+          ? { tone: 'emerald', title: 'Convenio aplicado (≈0%)', text: 'Simulas que la beca/descuento de tu universidad compensa los intereses.' }
+          : { tone: 'emerald', title: '¿Tu universidad tiene convenio con FUNED?', text: 'La beca/descuento suele compensar total o parcialmente los intereses (tasa efectiva cercana a 0%).', action: { label: 'Simular con convenio (0%)', id: 'funed-zero' } });
+        return {
+          key: 'funed', P: Pmxn, Pusd: P, per: 'mes', perShort: 'mes',
+          studyMonthly: 0, studyMax: 0,
+          payment: pay, paymentUsd: payUsd, monthlyEq: pay,
+          firstFull: payFrom, last: payFrom + n - 1, count: n,
+          interest, fees: fee, totalPaid: Pmxn + interest + fee,
+          flows, cap: lim[1] * S.fx, rateLabel: `${pct(S.funedRate)} fija en USD`,
+          phases: [
+            { from: d.startIdx - 1, to: d.startIdx - 1, tone: 'amber', title: 'Formalización', note: `Cuota de recuperación: ${money(7000)} (pago único).` },
+            { from: d.startIdx, to: d.endIdx, tone: 'slate', title: 'Estudios: sin pagos', note: `Intereses estimados del periodo: ${usd(studyInt)} (supuesto: se capitalizan al iniciar pagos).` },
+            { from: d.endIdx + 1, to: d.endIdx + 6, tone: 'teal', title: 'Periodo de gracia: 6 meses', note: `Intereses estimados: ${usd(graceInt)}.` },
+            { from: payFrom, to: payFrom + n - 1, tone: 'navy', title: `${n} mensualidades de ${usd(payUsd)}`, note: `≈ ${money(pay)} a ${S.fx.toFixed(2)} MXN/USD · ${pct(S.funedRate)} fija · Cat. ${S.funedCat} (${S.funedCat === 1 ? '8.5' : '5'} años).` }
+          ],
+          alerts
+        };
+      }
+
+      // ---- Render: entradas
+      const elTotal = $('calc-total');
+      const elMonths = $('calc-months');
+      const elStart = $('calc-start');
+      const elBecaNum = $('calc-beca-num');
+      const elBecaRange = $('calc-beca-range');
+      const elCredNum = $('calc-credito-num');
+      const elCredRange = $('calc-credito-range');
+      const adjustNote = $('calc-adjust-note');
+
+      function setSeg(b, active) {
+        b.classList.toggle('bg-white', active);
+        b.classList.toggle('text-navy-900', active);
+        b.classList.toggle('shadow-sm', active);
+        b.classList.toggle('text-slate-500', !active);
+        b.setAttribute('aria-pressed', String(active));
+      }
+      function paintRange(el, value, color) {
+        el.style.background = `linear-gradient(to right, ${color} 0%, ${color} ${value}%, #E2E8F0 ${value}%, #E2E8F0 100%)`;
+      }
+      function syncInputs(except) {
+        if (except !== elTotal) elTotal.value = S.total ? fmtInt.format(S.total) : '';
+        if (except !== elMonths) elMonths.value = S.months;
+        if (except !== elStart) elStart.value = S.start;
+        if (except !== elBecaNum) elBecaNum.value = S.becaPct;
+        if (except !== elCredNum) elCredNum.value = S.creditoPct;
+        elBecaRange.value = S.becaPct;
+        elCredRange.value = S.creditoPct;
+        paintRange(elBecaRange, S.becaPct, 'var(--series-beca)');
+        paintRange(elCredRange, S.creditoPct, 'var(--series-credito)');
+        document.querySelectorAll('[data-calc-sede]').forEach(b => setSeg(b, b.dataset.calcSede === S.sede));
+        document.querySelectorAll('[data-calc-modalidad]').forEach(b => setSeg(b, b.dataset.calcModalidad === S.modalidad));
+        document.querySelectorAll('.calc-months-chip').forEach(b => {
+          const active = Number(b.dataset.calcMonths) === S.months;
+          b.classList.toggle('bg-navy-900', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('border-navy-900', active);
+          b.classList.toggle('bg-white', !active);
+          b.classList.toggle('text-slate-600', !active);
+          b.classList.toggle('border-slate-200', !active);
+        });
+      }
+      function showNote(text) {
+        adjustNote.textContent = text;
+        adjustNote.classList.toggle('hidden', !text);
+      }
+
+      // ---- Render: reparto (barra segmentada + tarjetas)
+      function fitSegLabels() {
+        document.querySelectorAll('#calc-segbar .seg-block').forEach(el => {
+          const span = el.firstElementChild;
+          if (!span) return;
+          span.style.visibility = span.offsetWidth + 16 <= el.clientWidth ? 'visible' : 'hidden';
+        });
+      }
+      function renderSplit(d) {
+        $('calc-total-label').textContent = S.total ? `Costo total: ${money(S.total)} · ${S.months} meses (${range(d.startIdx, d.endIdx)})` : 'Ingresa el costo total de tu programa.';
+        $('calc-beca-amt').textContent = money(d.beca);
+        $('calc-credito-amt').textContent = money(d.credito);
+        $('calc-propio-pct').textContent = pct(d.propioPct);
+        $('calc-propio-amt').textContent = money(d.propio);
+        const parts = [
+          { name: 'Beca', value: d.beca, share: S.becaPct, color: 'var(--series-beca)', note: 'No se paga.' },
+          { name: 'Crédito', value: d.credito, share: S.creditoPct, color: 'var(--series-credito)', note: 'Lo pagas después, con intereses.' },
+          { name: 'Tú pagas', value: d.propio, share: d.propioPct, color: 'var(--series-propio)', note: d.propio > 0 ? `≈ ${money(d.propio / S.months)} al mes durante ${S.months} meses.` : 'Nada de tu bolsillo durante los estudios.' }
+        ];
+        const bar = $('calc-segbar');
+        bar.replaceChildren();
+        if (!S.total) {
+          const empty = document.createElement('li');
+          empty.className = 'seg-block w-full';
+          empty.style.background = '#E2E8F0';
+          empty.style.color = '#64748B';
+          empty.textContent = 'Sin monto';
+          bar.appendChild(empty);
+        } else {
+          parts.filter(p => p.share > 0).forEach(p => {
+            const el = document.createElement('li');
+            el.className = 'seg-block';
+            el.style.flex = `${p.share} 1 0%`;
+            el.style.minWidth = '0';
+            el.style.background = p.color;
+            el.title = `${p.name}: ${pct(p.share)} · ${money(p.value)}`;
+            const label = document.createElement('span');
+            label.setAttribute('aria-hidden', 'true');
+            label.textContent = pct(p.share);
+            const srText = document.createElement('span');
+            srText.className = 'sr-only';
+            srText.textContent = el.title;
+            el.append(label, srText);
+            bar.appendChild(el);
+          });
+          fitSegLabels();
+        }
+        $('calc-split-tiles').innerHTML = parts.map(t => `
+          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/60">
+            <div class="flex items-center gap-2 text-xs font-semibold text-slate-500"><span class="w-2.5 h-2.5 rounded-sm" style="background: ${t.color}"></span>${t.name} · ${pct(t.share)}</div>
+            <p class="mt-1.5 text-xl font-bold text-navy-900">${money(t.value)}</p>
+            <p class="text-xs text-slate-500 mt-0.5">${t.note}</p>
+          </div>`).join('');
+      }
+
+      // ---- Render: supuestos editables de la institución activa
+      const inputCls = 'w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-navy-900 tabular focus:outline-none focus:ring-2 focus:ring-tealbrand-600 focus:border-tealbrand-600';
+      function field(id, label, value, attrs, hint) {
+        return `<div class="space-y-1.5"><label for="${id}" class="block text-xs font-semibold text-slate-600">${label}</label><input id="${id}" type="number" value="${value}" ${attrs} class="${inputCls}" />${hint ? `<p class="text-[11px] text-slate-500">${hint}</p>` : ''}</div>`;
+      }
+      function renderAssumptions() {
+        const box = $('calc-assumptions');
+        const title = '<p class="text-[11px] font-bold uppercase tracking-wider text-tealbrand-700 mb-3">Supuestos editables</p>';
+        if (S.inst === 'fiderh') {
+          box.innerHTML = title + `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${field('as-fiderh-rate', 'Tasa en etapa de pagos (% anual)', S.fiderhRate, 'min="0" max="30" step="0.1" data-as="fiderhRate"', '75% del CPP de Banxico (~5.5% ref.).')}
+            <div class="text-xs text-slate-600 space-y-1 sm:pt-6"><p>• 0% de interés durante estudios</p><p>• 12 meses de gracia · 40 pagos trimestrales</p><p>• $0 en comisiones</p></div>
+          </div>`;
+        } else if (S.inst === 'estudiamas') {
+          const opts = [[0, '2× la duración (espejo)'], [5, '5 años (convenio)'], [8, '8 años (convenio)'], [10, '10 años (convenio)'], [12, '12 años (convenio)']];
+          box.innerHTML = title + `<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            ${field('as-em-rate', 'Tasa anual (%)', S.emRate, 'min="0" max="60" step="0.1" data-as="emRate"', 'Rango 8%–18% (desde 6%–9% con convenio).')}
+            <div class="space-y-1.5">
+              <label for="as-em-term" class="block text-xs font-semibold text-slate-600">Plazo total</label>
+              <select id="as-em-term" data-as="emTermYears" class="${inputCls}">
+                ${opts.map(o => `<option value="${o[0]}" ${S.emTermYears === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}
+              </select>
+              <p class="text-[11px] text-slate-500">Espejo = estudios + el mismo tiempo al egresar.</p>
+            </div>
+            ${field('as-em-fee', 'Comisión por apertura (%)', S.emFeePct, 'min="0" max="10" step="0.1" data-as="emFeePct"', 'Pago único; según tu cotización.')}
+          </div>`;
+        } else {
+          box.innerHTML = title + `<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <fieldset class="space-y-1.5 min-w-0">
+              <legend class="block text-xs font-semibold text-slate-600 mb-1.5">Categoría</legend>
+              <div class="flex bg-white border border-slate-200 p-1 rounded-xl">
+                <button type="button" data-funed-cat="1" class="flex-1 px-2 py-1.5 rounded-lg text-xs font-bold transition-all">Cat. 1 · Top 10</button>
+                <button type="button" data-funed-cat="2" class="flex-1 px-2 py-1.5 rounded-lg text-xs font-bold transition-all">Cat. 2 · Top 200</button>
+              </div>
+              <p class="text-[11px] text-slate-500">Plazo: 8.5 años (Cat. 1) / 5 años (Cat. 2).</p>
+            </fieldset>
+            ${field('as-funed-rate', 'Tasa fija en USD (%)', S.funedRate, 'min="0" max="30" step="0.1" data-as="funedRate"', '6.5% ref.; ~0% con convenio.')}
+            ${field('as-fx', 'Tipo de cambio (MXN por USD)', S.fx, 'min="1" max="100" step="0.01" data-as="fx"', 'Supuesto editable: usa el del día.')}
+          </div>`;
+          box.querySelectorAll('[data-funed-cat]').forEach(b => {
+            setSeg(b, Number(b.dataset.funedCat) === S.funedCat);
+            b.addEventListener('click', () => {
+              S.funedCat = Number(b.dataset.funedCat);
+              box.querySelectorAll('[data-funed-cat]').forEach(x => setSeg(x, x === b));
+              renderResults();
+            });
+          });
+        }
+        box.querySelectorAll('[data-as]').forEach(el => {
+          const key = el.dataset.as;
+          el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', () => {
+            if (el.value === '') return;
+            S[key] = num(el.value, S[key]);
+            sanitize();
+            renderResults();
+          });
+          if (el.tagName !== 'SELECT') el.addEventListener('change', () => { el.value = S[key]; });
+        });
+      }
+
+      // ---- Render: indicadores, línea de tiempo, alertas y comparativo
+      function kpi(label, value, sub) {
+        return `<div class="p-4 rounded-2xl border border-slate-200 bg-white"><p class="text-xs font-semibold text-slate-500">${label}</p><p class="mt-1 text-xl sm:text-2xl font-bold text-navy-900">${value}</p><p class="text-xs text-slate-500 mt-1">${sub}</p></div>`;
+      }
+      function renderKpis(d, sim) {
+        const has = d.credito > 0;
+        const propioMes = S.months ? d.propio / S.months : 0;
+        const unit = (u) => `<span class="text-sm font-semibold text-slate-500"> /${u}</span>`;
+        $('calc-kpis').innerHTML = [
+          kpi('Durante estudios pagas', money(propioMes + (has ? sim.studyMonthly : 0)) + unit('mes'),
+            has && sim.studyMonthly > 0 ? `Recursos propios ${money(propioMes)} + crédito ${money(sim.studyMonthly)} (promedio)` : (has ? 'Solo recursos propios: el crédito no cobra durante estudios.' : 'Solo recursos propios.')),
+          kpi(has ? `Pago del crédito (desde ${idxLabel(sim.firstFull)})` : 'Pago del crédito', has ? money(sim.payment) + unit(sim.perShort) : '—',
+            has ? (sim.key === 'fiderh' ? `≈ ${money(sim.monthlyEq)} al mes · último pago ${idxLabel(sim.last)}` : `${sim.key === 'funed' ? `${usd(sim.paymentUsd)} · ` : ''}último pago ${idxLabel(sim.last)}`) : 'Asigna un porcentaje al crédito para simularlo.'),
+          kpi('Intereses y comisiones', has ? money(sim.interest + sim.fees) : '—',
+            has ? `Intereses ${money(sim.interest)} · comisiones/cuotas ${money(sim.fees)}` : 'Sin crédito no hay intereses.'),
+          kpi('Lo que pagas en total', money(d.propio + (has ? sim.totalPaid : 0)),
+            `Recursos propios ${money(d.propio)} + crédito con intereses ${money(has ? sim.totalPaid : 0)}`)
+        ].join('');
+      }
+
+      const TONE_DOT = { slate: 'bg-slate-400', teal: 'bg-tealbrand-600', navy: 'bg-navy-900', amber: 'bg-amber-500' };
+      function renderTimeline(d, sim) {
+        const items = [];
+        if (d.propio > 0) items.push({ from: d.startIdx, to: d.endIdx, tone: 'amber', title: `Recursos propios: ≈ ${money(d.propio / S.months)} al mes`, note: `${money(d.propio)} en total durante tus ${S.months} meses de estudio.` });
+        if (d.credito > 0) items.push(...sim.phases);
+        items.sort((a, b) => a.from - b.from);
+        $('calc-timeline').innerHTML = items.length ? items.map((p, idx) => `
+          <li class="flex gap-3">
+            <div class="flex flex-col items-center pt-1">
+              <span class="w-2.5 h-2.5 rounded-full ${TONE_DOT[p.tone] || 'bg-slate-400'}"></span>
+              ${idx < items.length - 1 ? '<span class="flex-1 w-px bg-slate-200 my-1"></span>' : ''}
+            </div>
+            <div class="pb-4 min-w-0">
+              <p class="text-[11px] font-bold uppercase tracking-wide text-slate-500 tabular">${range(p.from, p.to)}</p>
+              <p class="text-sm font-semibold text-navy-900">${p.title}</p>
+              <p class="text-xs text-slate-500">${p.note}</p>
+            </div>
+          </li>`).join('') : '<li class="text-sm text-slate-500">Ingresa un monto para ver tu calendario.</li>';
+      }
+
+      const TONES = {
+        rose: { box: 'bg-rose-50 border-rose-200 text-rose-900', icon: '!', iconCls: 'text-rose-600' },
+        amber: { box: 'bg-amber-50 border-amber-200 text-amber-900', icon: '!', iconCls: 'text-amber-600' },
+        sky: { box: 'bg-sky-50 border-sky-200 text-sky-900', icon: 'i', iconCls: 'text-sky-600' },
+        emerald: { box: 'bg-emerald-50 border-emerald-200 text-emerald-900', icon: '✓', iconCls: 'text-emerald-600' }
+      };
+      function renderAlerts(d, sim) {
+        const list = d.credito > 0 ? sim.alerts : sim.alerts.filter(a => !a.fix && !a.action);
+        $('calc-alerts').innerHTML = list.map(a => {
+          const t = TONES[a.tone];
+          const btnCls = 'mt-2 px-3 py-1.5 rounded-lg bg-white border border-current text-xs font-bold hover:opacity-80';
+          const btn = a.fix ? `<button type="button" data-calc-fix="${Math.floor(a.fix)}" class="${btnCls}">Ajustar crédito al tope</button>`
+            : (a.action ? `<button type="button" data-calc-action="${a.action.id}" class="${btnCls}">${a.action.label}</button>` : '');
+          return `
+            <div class="p-3.5 rounded-2xl border flex gap-3 items-start ${t.box}">
+              <span class="w-5 h-5 shrink-0 rounded-full bg-white border border-current flex items-center justify-center text-[11px] font-extrabold ${t.iconCls}" aria-hidden="true">${t.icon}</span>
+              <div class="text-xs sm:text-sm"><p class="font-bold">${a.title}</p><p class="mt-0.5">${a.text}</p>${btn}</div>
+            </div>`;
+        }).join('');
+      }
+
+      function renderInstTabs() {
+        document.querySelectorAll('#calc-inst-tabs .calc-inst-btn').forEach(b => {
+          const active = b.dataset.calcInst === S.inst;
+          b.classList.toggle('bg-navy-900', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('border-navy-900', active);
+          b.classList.toggle('bg-white', !active);
+          b.classList.toggle('text-slate-600', !active);
+          b.classList.toggle('border-slate-200', !active);
+          b.setAttribute('aria-selected', String(active));
+        });
+      }
+
+      function renderCompare(d, sims) {
+        const keys = ['fiderh', 'estudiamas', 'funed'];
+        const has = d.credito > 0;
+        const cell = (k, html) => `<td class="py-3 px-4 tabular ${k === S.inst ? 'bg-teal-50/60 font-semibold text-navy-900' : 'text-slate-600'}">${html}</td>`;
+        const rows = [
+          ['Monto a financiar', k => money(sims[k].P) + (k === 'funed' && has ? `<span class="block text-[11px] font-medium text-slate-500">${usd(sims.funed.Pusd)}</span>` : '')],
+          ['Tasa supuesta', k => sims[k].rateLabel],
+          ['Pago del crédito durante estudios', k => (has && sims[k].studyMonthly > 0 ? `${money(sims[k].studyMonthly)}/mes prom.` : '$0')],
+          ['Primer pago completo', k => (has ? idxLabel(sims[k].firstFull) : '—')],
+          ['Pago periódico', k => (has ? `${money(sims[k].payment)}/${sims[k].perShort}` : '—')],
+          ['Intereses estimados', k => (has ? money(sims[k].interest) : '—')],
+          ['Comisiones / cuotas', k => (has ? money(sims[k].fees) : '—')],
+          ['Total a pagar del crédito', k => (has ? `<strong class="text-navy-900">${money(sims[k].totalPaid)}</strong>` : '—')],
+          ['Último pago', k => (has ? idxLabel(sims[k].last) : '—')],
+          ['Alertas para tu caso', k => {
+            const n = has ? sims[k].alerts.filter(a => a.tone === 'rose').length : 0;
+            return n
+              ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200">! ${n} bloqueante${n > 1 ? 's' : ''}</span>`
+              : '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">✓ Sin bloqueos</span>';
+          }]
+        ];
+        $('calc-compare').innerHTML = `
+          <thead>
+            <tr class="bg-slate-50 border-y border-slate-200">
+              <th scope="col" class="py-3 px-4 text-xs font-bold uppercase tracking-wider text-slate-500 w-1/4">Concepto</th>
+              ${keys.map(k => `<th scope="col" class="py-2 px-2 ${k === S.inst ? 'bg-teal-50/60' : ''}"><button type="button" data-calc-inst="${k}" class="w-full text-left px-2 py-1.5 rounded-lg text-sm font-extrabold ${k === S.inst ? 'text-tealbrand-700' : 'text-navy-900 hover:bg-slate-100'}">${INST_NAMES[k]}${k === S.inst ? ' · viendo' : ''}</button></th>`).join('')}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            ${rows.map(r => `<tr class="hover:bg-slate-50/70"><th scope="row" class="py-3 px-4 font-semibold text-slate-700">${r[0]}</th>${keys.map(k => cell(k, r[1](k))).join('')}</tr>`).join('')}
+          </tbody>`;
+      }
+
+      // ---- Gráfica anual: columnas apiladas (recursos propios + pagos del crédito)
+      const chartEl = $('calc-chart');
+      const tableEl = $('calc-chart-table');
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      let lastChart = null;
+
+      function svgEl(tag, attrs, parent) {
+        const el = document.createElementNS(SVG_NS, tag);
+        Object.entries(attrs || {}).forEach(([k, v]) => el.setAttribute(k, v));
+        if (parent) parent.appendChild(el);
+        return el;
+      }
+      function yearly(d, sim) {
+        const map = new Map();
+        const add = (idx, key, v) => {
+          if (!(v > 0)) return;
+          const yr = Math.floor(idx / 12);
+          if (!map.has(yr)) map.set(yr, { year: yr, propio: 0, credito: 0 });
+          map.get(yr)[key] += v;
+        };
+        if (d.propio > 0) for (let k = 0; k < S.months; k++) add(d.startIdx + k, 'propio', d.propio / S.months);
+        if (d.credito > 0) sim.flows.forEach(f => add(f.idx, 'credito', f.amount));
+        if (!map.size) return [];
+        const years = [...map.keys()];
+        const out = [];
+        for (let yr = Math.min(...years); yr <= Math.max(...years); yr++) out.push(map.get(yr) || { year: yr, propio: 0, credito: 0 });
+        return out;
+      }
+      function niceStep(max, ticks) {
+        const rough = max / ticks;
+        const mag = Math.pow(10, Math.floor(Math.log10(rough)));
+        const r = rough / mag;
+        return (r > 5 ? 10 : r > 2 ? 5 : r > 1 ? 2 : 1) * mag;
+      }
+      function topRounded(x, y, w, h, r) {
+        r = Math.min(r, w / 2, h);
+        return `M${x},${y + h} L${x},${y + r} Q${x},${y} ${x + r},${y} L${x + w - r},${y} Q${x + w},${y} ${x + w},${y + r} L${x + w},${y + h} Z`;
+      }
+      const compactMoney = (v) => (v === 0 ? '$0' : `$${fmtCompact.format(v)}`);
+
+      function renderChartTable(data) {
+        if (!data.length) { tableEl.innerHTML = '<p class="py-6 text-center text-sm text-slate-500">Sin pagos que mostrar.</p>'; return; }
+        const tot = data.reduce((a, r) => ({ propio: a.propio + r.propio, credito: a.credito + r.credito }), { propio: 0, credito: 0 });
+        tableEl.innerHTML = `
+          <table class="w-full text-sm text-left border-collapse min-w-[440px]">
+            <thead>
+              <tr class="bg-slate-50 border-y border-slate-200 text-xs uppercase tracking-wider text-slate-500">
+                <th class="py-2.5 px-4 font-bold">Año</th>
+                <th class="py-2.5 px-4 font-bold text-right">Recursos propios</th>
+                <th class="py-2.5 px-4 font-bold text-right">Pagos del crédito</th>
+                <th class="py-2.5 px-4 font-bold text-right">Total</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 tabular">
+              ${data.map(r => `<tr><td class="py-2 px-4 font-semibold text-navy-900">${r.year}</td><td class="py-2 px-4 text-right text-slate-600">${money(r.propio)}</td><td class="py-2 px-4 text-right text-slate-600">${money(r.credito)}</td><td class="py-2 px-4 text-right font-semibold text-navy-900">${money(r.propio + r.credito)}</td></tr>`).join('')}
+              <tr class="bg-slate-50 font-bold text-navy-900"><td class="py-2.5 px-4">Total</td><td class="py-2.5 px-4 text-right">${money(tot.propio)}</td><td class="py-2.5 px-4 text-right">${money(tot.credito)}</td><td class="py-2.5 px-4 text-right">${money(tot.propio + tot.credito)}</td></tr>
+            </tbody>
+          </table>`;
+      }
+
+      function renderChart() {
+        if (!lastChart) return;
+        const { d, sim } = lastChart;
+        const data = yearly(d, sim);
+        $('calc-chart-sub').textContent = `Con ${INST_NAMES[S.inst]}: recursos propios durante los estudios + pagos del crédito (incluye intereses y comisiones). Montos nominales por año.`;
+        renderChartTable(data);
+        if (chartEl.classList.contains('hidden')) return;
+        chartEl.replaceChildren();
+        if (!data.length) {
+          chartEl.innerHTML = '<p class="py-12 text-center text-sm text-slate-500">Ingresa un monto para ver tu calendario de pagos.</p>';
+          return;
+        }
+        const W = Math.max(280, chartEl.clientWidth);
+        const H = 280;
+        const m = { top: 26, right: 8, bottom: 28, left: 64 };
+        const pw = W - m.left - m.right;
+        const ph = H - m.top - m.bottom;
+        const totals = data.map(r => r.propio + r.credito);
+        const maxV = Math.max(...totals);
+        const step = niceStep(maxV, 4);
+        const yMax = Math.ceil(maxV / step) * step || 1;
+        const yOf = (v) => m.top + ph - (v / yMax) * ph;
+        const root = svgEl('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `Pagos por año con ${INST_NAMES[S.inst]}; detalle en la vista de tabla.` });
+        root.style.display = 'block';
+
+        // Retícula y eje Y (líneas finas, sólidas)
+        for (let v = 0; v <= yMax + step / 2; v += step) {
+          svgEl('line', { x1: m.left, x2: W - m.right, y1: yOf(v), y2: yOf(v), stroke: v === 0 ? 'var(--baseline)' : 'var(--grid)', 'stroke-width': 1, 'shape-rendering': 'crispEdges' }, root);
+          const t = svgEl('text', { x: m.left - 8, y: yOf(v), 'text-anchor': 'end', 'dominant-baseline': 'middle', 'font-size': 11, fill: 'var(--text-secondary)', style: 'font-variant-numeric: tabular-nums' }, root);
+          t.textContent = compactMoney(v);
+        }
+
+        const band = pw / data.length;
+        const barW = Math.max(4, Math.min(24, band * 0.62));
+        const labelEvery = band < 34 ? Math.ceil(34 / band) : 1;
+        const hl = svgEl('rect', { x: m.left, y: m.top, width: band, height: ph, rx: 6, fill: '#F1F5F9', opacity: 0 }, root);
+        const peakIdx = totals.indexOf(maxV);
+
+        data.forEach((r, i) => {
+          const cx = m.left + band * i + band / 2;
+          const x = cx - barW / 2;
+          const segs = [[r.propio, 'var(--series-propio)'], [r.credito, 'var(--series-credito)']].filter(s => s[0] > 0);
+          let cursor = yOf(0);
+          segs.forEach((s, j) => {
+            const full = (s[0] / yMax) * ph;
+            const h = Math.max(1, full - (j > 0 ? 2 : 0)); // 2px de separación entre segmentos
+            const yTop = cursor - full;
+            if (j === segs.length - 1) svgEl('path', { d: topRounded(x, yTop, barW, h, 4), fill: s[1] }, root);
+            else svgEl('rect', { x, y: yTop, width: barW, height: h, fill: s[1] }, root);
+            cursor = yTop;
+          });
+          if (i % labelEvery === 0) {
+            const t = svgEl('text', { x: cx, y: H - 8, 'text-anchor': 'middle', 'font-size': 11, fill: 'var(--text-secondary)', style: 'font-variant-numeric: tabular-nums' }, root);
+            t.textContent = String(r.year);
+          }
+          if (i === peakIdx) {
+            const lx = Math.min(W - m.right - 40, Math.max(m.left + 40, cx));
+            const t = svgEl('text', { x: lx, y: yOf(r.propio + r.credito) - 8, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 600, fill: 'var(--text-primary)' }, root);
+            t.textContent = money(r.propio + r.credito);
+          }
+        });
+
+        // Tooltip (también con teclado): valor primero, etiqueta después
+        const tip = document.createElement('div');
+        tip.className = 'viz-tooltip';
+        tip.style.display = 'none';
+        function show(i) {
+          const r = data[i];
+          hl.setAttribute('x', m.left + band * i);
+          hl.setAttribute('opacity', 1);
+          tip.replaceChildren();
+          const head = document.createElement('div');
+          head.className = 'flex items-baseline justify-between gap-4 mb-1.5';
+          const yr = document.createElement('span');
+          yr.className = 'text-xs font-semibold text-slate-500';
+          yr.textContent = `Año ${r.year}`;
+          const tot = document.createElement('span');
+          tot.className = 'text-sm font-bold text-navy-900 tabular';
+          tot.textContent = money(r.propio + r.credito);
+          head.append(yr, tot);
+          tip.appendChild(head);
+          [['Recursos propios', r.propio, 'var(--series-propio)'], ['Pagos del crédito', r.credito, 'var(--series-credito)']].forEach(([name, v, c]) => {
+            const row = document.createElement('div');
+            row.className = 'flex items-center gap-2 py-0.5';
+            const key = document.createElement('span');
+            key.style.cssText = `display:inline-block;width:12px;height:2px;border-radius:1px;background:${c};flex-shrink:0`;
+            const val = document.createElement('span');
+            val.className = 'font-bold text-navy-900 tabular';
+            val.textContent = money(v);
+            const lab = document.createElement('span');
+            lab.className = 'text-slate-500';
+            lab.textContent = name;
+            row.append(key, val, lab);
+            tip.appendChild(row);
+          });
+          tip.style.display = 'block';
+          const cx = m.left + band * i + band / 2;
+          const tw = tip.offsetWidth;
+          let left = cx + 14;
+          if (left + tw > W) left = cx - 14 - tw;
+          tip.style.left = `${Math.max(0, left)}px`;
+          tip.style.top = `${m.top}px`;
+        }
+        function hide() {
+          hl.setAttribute('opacity', 0);
+          tip.style.display = 'none';
+        }
+        data.forEach((r, i) => {
+          const hit = svgEl('rect', { x: m.left + band * i, y: m.top, width: band, height: ph + m.bottom, fill: 'transparent', tabindex: 0, class: 'viz-hit', role: 'img', 'aria-label': `${r.year}: recursos propios ${money(r.propio)}, pagos del crédito ${money(r.credito)}, total ${money(r.propio + r.credito)}` }, root);
+          hit.addEventListener('pointerenter', () => show(i));
+          hit.addEventListener('pointerleave', hide);
+          hit.addEventListener('focus', () => show(i));
+          hit.addEventListener('blur', hide);
+        });
+        chartEl.append(root, tip);
+      }
+
+      // ---- Render principal
+      function renderResults() {
+        const d = derive();
+        const sims = { fiderh: simFiderh(d), estudiamas: simEstudiaMas(d), funed: simFuned(d) };
+        const sim = sims[S.inst];
+        $('calc-end-label').textContent = `Termina: ${idxLabel(d.endIdx)}`;
+        $('calc-credit-chip').textContent = d.credito > 0 ? `Crédito: ${money(d.credito)}` : 'Sin crédito';
+        renderSplit(d);
+        renderInstTabs();
+        renderKpis(d, sim);
+        renderTimeline(d, sim);
+        renderAlerts(d, sim);
+        renderCompare(d, sims);
+        lastChart = { d, sim };
+        renderChart();
+        saveCalc();
+      }
+
+      // ---- Eventos de la calculadora
+      elTotal.addEventListener('input', () => {
+        const digits = elTotal.value.replace(/[^\d]/g, '');
+        S.total = digits ? Math.min(99999999, parseInt(digits, 10)) : 0;
+        renderResults();
+      });
+      elTotal.addEventListener('blur', () => { elTotal.value = S.total ? fmtInt.format(S.total) : ''; });
+
+      elMonths.addEventListener('input', () => {
+        if (elMonths.value === '') return;
+        S.months = clamp(Math.round(num(elMonths.value, S.months)), 1, 120);
+        syncInputs(elMonths);
+        renderResults();
+      });
+      elMonths.addEventListener('change', () => { elMonths.value = S.months; });
+      document.querySelectorAll('.calc-months-chip').forEach(b => {
+        b.addEventListener('click', () => {
+          S.months = Number(b.dataset.calcMonths);
+          syncInputs();
+          renderResults();
+        });
+      });
+
+      elStart.addEventListener('change', () => {
+        if (/^\d{4}-(0[1-9]|1[0-2])$/.test(elStart.value)) {
+          S.start = elStart.value;
+          renderResults();
+        } else {
+          elStart.value = S.start;
+        }
+      });
+
+      document.querySelectorAll('[data-calc-sede]').forEach(b => {
+        b.addEventListener('click', () => { S.sede = b.dataset.calcSede; syncInputs(); renderResults(); });
+      });
+      document.querySelectorAll('[data-calc-modalidad]').forEach(b => {
+        b.addEventListener('click', () => { S.modalidad = b.dataset.calcModalidad; syncInputs(); renderResults(); });
+      });
+
+      // Beca y crédito: la suma nunca pasa de 100%; "Tú pagas" es el resto
+      function setBeca(v, source) {
+        S.becaPct = round1(clamp(num(v, 0), 0, 100));
+        let note = '';
+        if (S.becaPct + S.creditoPct > 100) {
+          S.creditoPct = round1(100 - S.becaPct);
+          note = 'Reducimos el crédito para que beca + crédito no pasen de 100%.';
+        }
+        showNote(note);
+        syncInputs(source);
+        renderResults();
+      }
+      function setCredito(v, source) {
+        const wanted = round1(clamp(num(v, 0), 0, 100));
+        S.creditoPct = Math.min(wanted, round1(100 - S.becaPct));
+        showNote(wanted > S.creditoPct ? `El crédito no puede pasar de ${pct(S.creditoPct)} porque la beca ya cubre ${pct(S.becaPct)}.` : '');
+        syncInputs(source);
+        renderResults();
+      }
+      elBecaRange.addEventListener('input', () => setBeca(elBecaRange.value));
+      elCredRange.addEventListener('input', () => setCredito(elCredRange.value));
+      elBecaNum.addEventListener('input', () => { if (elBecaNum.value !== '') setBeca(elBecaNum.value, elBecaNum); });
+      elCredNum.addEventListener('input', () => { if (elCredNum.value !== '') setCredito(elCredNum.value, elCredNum); });
+      [elBecaNum, elCredNum].forEach(el => el.addEventListener('change', () => syncInputs()));
+
+      $('calc-fill-credit').addEventListener('click', () => {
+        S.creditoPct = round1(100 - S.becaPct);
+        showNote('');
+        syncInputs();
+        renderResults();
+      });
+
+      $('calc-reset').addEventListener('click', () => {
+        S = Object.assign({}, DEFAULTS);
+        showNote('');
+        syncInputs();
+        renderAssumptions();
+        renderResults();
+      });
+
+      // Pestañas de institución, encabezados del comparativo y botones de las alertas
+      $('calculadora').addEventListener('click', (e) => {
+        const instBtn = e.target.closest('[data-calc-inst]');
+        if (instBtn) {
+          S.inst = instBtn.dataset.calcInst;
+          renderAssumptions();
+          renderResults();
+          return;
+        }
+        const fixBtn = e.target.closest('[data-calc-fix]');
+        if (fixBtn && S.total > 0) {
+          const cap = Number(fixBtn.dataset.calcFix);
+          S.creditoPct = Math.floor((cap / S.total) * 1000) / 10;
+          sanitize();
+          showNote(`Ajustamos el crédito al tope (${money(S.total * S.creditoPct / 100)}): la diferencia pasa a "Tú pagas".`);
+          syncInputs();
+          renderResults();
+          return;
+        }
+        const actBtn = e.target.closest('[data-calc-action]');
+        if (actBtn && actBtn.dataset.calcAction === 'funed-zero') {
+          S.funedRate = 0;
+          renderAssumptions();
+          renderResults();
+        }
+      });
+
+      // Botones "Simular…" del escenario y de la matriz de decisión
+      document.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-sim-months]');
+        if (!b) return;
+        S.months = clamp(Number(b.dataset.simMonths) || S.months, 1, 120);
+        S.start = b.dataset.simStart || '2027-04';
+        if (b.dataset.simInst) S.inst = b.dataset.simInst;
+        if (b.dataset.simSede) S.sede = b.dataset.simSede;
+        sanitize();
+        showNote(`Escenario cargado: ${S.months} meses desde ${idxLabel(ymToIdx(S.start))} con ${INST_NAMES[S.inst]}.${S.months === 10 ? ' Ajusta el costo total al de la extensión.' : ''}`);
+        syncInputs();
+        renderAssumptions();
+        renderResults();
+        $('calculadora').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // Vista de tabla (gemela accesible de la gráfica)
+      const tableBtn = $('calc-table-toggle');
+      tableBtn.addEventListener('click', () => {
+        const showTable = tableEl.classList.contains('hidden');
+        tableEl.classList.toggle('hidden', !showTable);
+        chartEl.classList.toggle('hidden', showTable);
+        tableBtn.textContent = showTable ? 'Ver gráfica' : 'Ver como tabla';
+        tableBtn.setAttribute('aria-pressed', String(showTable));
+        if (!showTable) renderChart();
+      });
+
+      // Redibujar la gráfica y las etiquetas de la barra al cambiar el ancho
+      let lastW = 0;
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(() => {
+          const w = chartEl.clientWidth;
+          if (w && w !== lastW) {
+            lastW = w;
+            renderChart();
+          }
+          fitSegLabels();
+        }).observe(chartEl);
+      } else {
+        window.addEventListener('resize', () => { renderChart(); fitSegLabels(); });
+      }
+
+      // Inicio
+      syncInputs();
+      renderAssumptions();
+      renderResults();
     })();
   </script>
 </body>
